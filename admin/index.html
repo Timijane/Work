@@ -9,585 +9,88 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
   <style>
-    :root {
-      --navy: #0b132b;
-      --navy-deep: #06101f;
-      --blue: #087fc3;
-      --blue-light: #42b6ee;
-      --gold: #e9a45b;
-      --paper: #fffdf9;
-      --muted: #aeb9c9;
-      --font-body: "DM Sans", Arial, sans-serif;
-      --font-display: "Playfair Display", Georgia, serif;
+    :root { --navy:#0b132b; --blue:#087fc3; --gold:#b88b4a; --ink:#172033; --muted:#475467; --line:#d0d5dd; --font-body:Inter,Arial,sans-serif; --font-display:Inter,Arial,sans-serif; }
+    * { box-sizing:border-box; }
+    html,body { min-height:100%; }
+    body { margin:0; min-height:100vh; min-height:100svh; background:#f3f5f7; color:var(--ink); font-family:var(--font-body); overflow-x:hidden; }
+    .scene { display:none !important; }
+    .page-shell { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; background:#f3f5f7; }
+    .site-header { width:100%; min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:14px clamp(18px,5vw,76px); background:var(--navy); }
+    .brand { display:inline-flex; align-items:center; gap:12px; min-width:0; color:#fff; text-decoration:none; }
+    .brand img { display:block; width:52px; height:52px; object-fit:contain; border-radius:50%; background:#fff; }
+    .brand-copy { display:flex; flex-direction:column; gap:3px; }
+    .brand-copy strong { font-size:clamp(14px,1.6vw,19px); font-weight:700; line-height:1.2; }
+    .brand-copy small { color:#d0d5dd; font-size:9px; letter-spacing:.17em; text-transform:uppercase; }
+    .header-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:clamp(12px,2vw,28px); }
+    .header-nav a { color:#fff; font-size:10px; font-weight:700; letter-spacing:.09em; text-decoration:none; text-transform:uppercase; }
+    .header-nav a:hover,.header-nav a[aria-current=page] { color:#80c8ef; }
+    .header-label { color:#fff; font-size:10px; font-weight:800; letter-spacing:.13em; white-space:nowrap; }
+    .main-content { flex:1; width:100%; display:grid; place-items:center; padding:clamp(22px,4vh,42px) 22px; }
+    .login-layout { width:min(100%,1120px); display:grid; grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr); align-items:stretch; gap:34px; }
+    .scripture-panel { position:relative; min-height:570px; overflow:hidden; display:flex; align-items:flex-end; padding:30px; background:#0b132b; }
+    .scripture-image { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; opacity:1; filter:none; transform:none; }
+    .verse-card { position:relative; z-index:1; width:min(100%,590px); padding:22px 24px; background:#0b132b; color:#fff; border-left:4px solid #c59a5a; }
+    .verse-card p { margin:0; font-size:clamp(17px,2vw,25px); font-weight:600; line-height:1.55; opacity:1; transform:translateX(0); transition:opacity .45s ease,transform .45s ease; }
+    .verse-card p.leaving { opacity:0; transform:translateX(-28px); }
+    .verse-card span { display:block; margin-top:12px; color:#e4c28f; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .login-wrap { width:100%; padding:0; border:0; border-radius:0; background:none; box-shadow:none; animation:none; }
+    .login-wrap::before { display:none; }
+    .login-card { height:100%; padding:clamp(28px,4vw,42px); border:1px solid #d9dee5; border-radius:0; background:#fff; color:var(--ink); box-shadow:none; }
+    .card-kicker { display:block; margin-bottom:12px; color:var(--blue); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .login-card h2 { margin:0 0 10px; color:#101828; font-size:clamp(25px,3vw,32px); font-weight:800; letter-spacing:.01em; }
+    .card-description { margin:0 0 26px; color:var(--muted); font-size:14px; line-height:1.7; }
+    .message { display:none; margin:0 0 16px; padding:11px 13px; border:1px solid #f1b6b6; background:#fff1f1; color:#9b1c1c; font-size:13px; line-height:1.5; }
+    .message.error,.message.success { display:block; }
+    .message.success { border-color:#a6d8b5; background:#effaf2; color:#176b35; }
+    .field { margin:0 0 19px; }
+    .field label { display:block; margin:0 0 8px; color:#344054; font-size:12px; font-weight:700; }
+    .input-wrap { position:relative; }
+    .input-wrap input { display:block; width:100%; min-height:49px; padding:12px 14px; border:1px solid #cbd2dc; border-radius:2px; outline:none; background:#fff; color:#101828; font:14px var(--font-body); }
+    .input-wrap input:focus { border-color:var(--blue); outline:2px solid #d9effb; }
+    .password-toggle { position:absolute; top:50%; right:12px; transform:translateY(-50%); border:0; background:none; color:var(--blue); font-size:10px; font-weight:800; cursor:pointer; }
+    .form-options { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:2px 0 24px; font-size:12px; }
+    .remember { display:flex; align-items:center; gap:7px; color:#344054; }
+    .remember input { accent-color:var(--blue); }
+    .forgot { color:var(--blue); font-weight:700; text-decoration:none; }
+    .submit-button { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:50px; padding:0 17px; border:0; border-radius:2px; background:var(--navy); color:#fff; font:700 13px var(--font-body); cursor:pointer; }
+    .submit-button:disabled { opacity:.65; cursor:wait; }
+    .submit-button .arrow { font-size:20px; }
+    .secure-note { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:22px; color:#475467; font-size:11px; }
+    .secure-note svg { width:17px; height:17px; }
+    .site-footer { background:var(--navy); color:#fff; text-align:center; padding:17px 14px; font-size:11px; line-height:1.8; }
+    @media(max-width:820px) {
+      .site-header { flex-wrap:wrap; padding:13px 16px; }
+      .header-nav { order:3; width:100%; justify-content:space-between; gap:10px; padding-top:5px; }
+      .header-label { margin-left:auto; }
+      .main-content { display:block; padding:13px 13px 18px; }
+      .login-layout { display:flex; flex-direction:column; gap:13px; width:100%; }
+      .login-wrap { order:1; }
+      .scripture-panel { order:2; min-height:34svh; padding:13px; }
+      .login-card { padding:25px 21px; }
+      .verse-card { padding:15px 17px; }
+      .verse-card p { font-size:16px; }
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { min-height: 100%; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      color: #fff;
-      font-family: var(--font-body);
-      background:
-        radial-gradient(ellipse at 50% 78%, rgba(8, 127, 195, .22), transparent 42%),
-        linear-gradient(135deg, #07101e 0%, #0b1830 48%, #101d31 100%);
-      overflow-x: hidden;
-    }
-
-    /* Atmospheric scripture background */
-    .scene {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      isolation: isolate;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .scene::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(5, 13, 26, .88), rgba(5, 13, 26, .43) 48%, rgba(5, 13, 26, .82)),
-        radial-gradient(ellipse at 50% 100%, rgba(229, 105, 36, .19), transparent 48%);
-      z-index: 2;
-    }
-    .scene-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .13;
-      filter: saturate(.55) contrast(1.08);
-      transform: scale(1.04);
-    }
-    .scripture-field {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      gap: 22px;
-      padding: 7vh 0;
-      z-index: 1;
-      opacity: .55;
-      transform: rotate(-7deg) scale(1.12);
-    }
-    .verse-track {
-      display: flex;
-      width: max-content;
-      white-space: nowrap;
-      animation: verse-left 54s linear infinite;
-    }
-    .verse-track.reverse { animation-name: verse-right; animation-duration: 63s; }
-    .verse-track span {
-      display: inline-block;
-      padding: 0 30px;
-      color: rgba(225, 238, 250, .23);
-      font-family: var(--font-display);
-      font-size: clamp(19px, 2.6vw, 36px);
-      letter-spacing: .025em;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
-    }
-    .verse-track span em {
-      color: rgba(238, 173, 111, .48);
-      font-style: normal;
-    }
-    @keyframes verse-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @keyframes verse-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-
-    /* Rising flame light: atmospheric glow, not decorative sparkles */
-    .flame-bed {
-      position: absolute;
-      left: 50%;
-      bottom: -19%;
-      width: min(900px, 110vw);
-      height: 52%;
-      transform: translateX(-50%);
-      z-index: 1;
-      opacity: .78;
-      filter: blur(24px);
-      background:
-        radial-gradient(ellipse at 50% 100%, rgba(255, 91, 25, .38) 0%, rgba(255, 128, 49, .19) 24%, transparent 67%);
-      animation: flame-breathe 5.5s ease-in-out infinite alternate;
-    }
-    .flame-bed::before, .flame-bed::after {
-      content: "";
-      position: absolute;
-      bottom: 2%;
-      width: 43%;
-      height: 100%;
-      border-radius: 50% 50% 18% 18%;
-      background: radial-gradient(ellipse at 50% 100%, rgba(255, 180, 91, .28), rgba(221, 67, 25, .12) 42%, transparent 72%);
-      filter: blur(19px);
-      animation: flame-rise 4.4s ease-in-out infinite;
-    }
-    .flame-bed::before { left: 8%; transform: rotate(-12deg); }
-    .flame-bed::after { right: 8%; transform: rotate(12deg); animation-delay: -2.1s; }
-    @keyframes flame-breathe {
-      from { opacity: .48; transform: translateX(-50%) scaleX(.88) scaleY(.92); }
-      to { opacity: .9; transform: translateX(-50%) scaleX(1.08) scaleY(1.08); }
-    }
-    @keyframes flame-rise {
-      0%, 100% { transform: translateY(8%) scaleY(.82) rotate(-8deg); opacity: .45; }
-      50% { transform: translateY(-7%) scaleY(1.12) rotate(5deg); opacity: .9; }
-    }
-
-    .page-shell {
-      position: relative;
-      z-index: 3;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Header proportions and palette follow the public blog identity */
-    .site-header {
-      width: 100%;
-      min-height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 17px clamp(22px, 6vw, 88px);
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      background: rgba(6, 15, 29, .28);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-      color: #fff;
-      text-decoration: none;
-    }
-    .brand img {
-      display: block;
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-      border-radius: 50%;
-      background: rgba(255,255,255,.96);
-      box-shadow: 0 5px 22px rgba(0,0,0,.22);
-    }
-    .brand-copy { display: flex; flex-direction: column; gap: 3px; }
-    .brand-copy strong {
-      font-family: var(--font-display);
-      font-size: clamp(15px, 1.7vw, 20px);
-      font-weight: 600;
-      letter-spacing: .01em;
-      line-height: 1.2;
-    }
-    .brand-copy small {
-      color: rgba(255,255,255,.62);
-      font-size: 10px;
-      letter-spacing: .19em;
-      text-transform: uppercase;
-    }
-    .header-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(12px, 2.3vw, 34px);
-    }
-    .header-nav a {
-      color: rgba(255,255,255,.88);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: color .2s ease;
-    }
-    .header-nav a:hover, .header-nav a[aria-current="page"] { color: #42b6ee; }
-    .header-label {
-      color: #eeb77e;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .main-content {
-      flex: 1;
-      width: 100%;
-      display: grid;
-      place-items: center;
-      padding: clamp(38px, 7vh, 76px) 22px;
-    }
-    .login-layout {
-      width: min(100%, 1080px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(350px, 440px);
-      align-items: center;
-      gap: clamp(35px, 7vw, 105px);
-    }
-    .intro {
-      max-width: 520px;
-      padding: 10px 0;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: #f0b77d;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .23em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: #e7a365;
-    }
-    .intro h1 {
-      margin: 22px 0 18px;
-      max-width: 570px;
-      font-family: var(--font-display);
-      font-size: clamp(40px, 5.3vw, 68px);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -.035em;
-    }
-    .intro h1 span { color: #eeb77e; }
-    .intro p {
-      max-width: 450px;
-      margin: 0;
-      color: rgba(231, 238, 247, .72);
-      font-size: 15px;
-      line-height: 1.9;
-    }
-    .scripture-quote {
-      margin-top: 36px;
-      padding-left: 18px;
-      border-left: 2px solid rgba(233,164,91,.7);
-      color: rgba(255,255,255,.78);
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-style: italic;
-      line-height: 1.7;
-    }
-    .scripture-quote small {
-      display: block;
-      margin-top: 7px;
-      color: rgba(238,183,126,.86);
-      font-family: var(--font-body);
-      font-size: 10px;
-      font-style: normal;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .login-wrap {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      border-radius: 22px;
-      padding: 1px;
-      background: linear-gradient(145deg, rgba(255,203,144,.75), rgba(8,127,195,.48) 36%, rgba(255,120,55,.55) 72%, rgba(255,220,170,.38));
-      box-shadow: 0 24px 90px rgba(0,0,0,.42), 0 0 48px rgba(224,103,49,.12);
-      animation: card-float 7s ease-in-out infinite;
-    }
-    .login-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -12px;
-      z-index: -1;
-      border-radius: 30px;
-      background: conic-gradient(from 0deg, transparent 0 55%, rgba(255,139,67,.25) 66%, rgba(255,201,130,.52) 72%, transparent 82% 100%);
-      filter: blur(17px);
-      opacity: .62;
-      animation: edge-fire 8s linear infinite;
-    }
-    @keyframes edge-fire { to { transform: rotate(360deg); } }
-    @keyframes card-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
-    .login-card {
-      padding: clamp(27px, 4vw, 39px);
-      border-radius: 21px;
-      color: #172033;
-      background: rgba(255,253,249,.97);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
-    }
-    .card-kicker {
-      color: #087fc3;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    .login-card h2 {
-      margin: 11px 0 8px;
-      color: #111c2d;
-      font-family: var(--font-display);
-      font-size: 31px;
-      font-weight: 600;
-      letter-spacing: -.025em;
-    }
-    .card-description {
-      margin: 0 0 27px;
-      color: #738093;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-    .field { margin-bottom: 18px; }
-    .field label {
-      display: block;
-      margin-bottom: 8px;
-      color: #28364a;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .input-wrap { position: relative; }
-    .input-wrap input {
-      width: 100%;
-      height: 51px;
-      padding: 0 15px;
-      border: 1px solid #dce2e9;
-      border-radius: 9px;
-      outline: none;
-      color: #182538;
-      background: #fff;
-      font: 13px var(--font-body);
-      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .input-wrap input::placeholder { color: #a2adba; }
-    .input-wrap input:focus {
-      border-color: #087fc3;
-      background: #fff;
-      box-shadow: 0 0 0 4px rgba(8,127,195,.10);
-    }
-    .password-toggle {
-      position: absolute;
-      top: 50%;
-      right: 12px;
-      width: auto;
-      padding: 5px 3px;
-      transform: translateY(-50%);
-      border: 0;
-      color: #64748b;
-      background: transparent;
-      font: 600 11px var(--font-body);
-      cursor: pointer;
-    }
-    .form-options {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 2px 0 23px;
-    }
-    .remember {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #667386;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .remember input {
-      width: 14px;
-      height: 14px;
-      margin: 0;
-      accent-color: #087fc3;
-    }
-    .forgot {
-      color: #087fc3;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .forgot:hover { text-decoration: underline; }
-    .submit-button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      min-height: 52px;
-      border: 0;
-      border-radius: 9px;
-      color: #fff;
-      background: linear-gradient(105deg, #075f99, #087fc3 58%, #0b6ea8);
-      box-shadow: 0 9px 20px rgba(8,127,195,.2);
-      font: 700 12px var(--font-body);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
-    }
-    .submit-button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(8,127,195,.28); }
-    .submit-button:disabled { opacity: .65; cursor: wait; transform: none; }
-    .submit-button .arrow { font-size: 18px; line-height: 1; }
-    .message {
-      display: none;
-      margin: 0 0 17px;
-      padding: 11px 13px;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.55;
-    }
-    .message.error { display: block; color: #9f2929; background: #fff0ef; border: 1px solid #f4d3d0; }
-    .message.success { display: block; color: #176b3a; background: #eaf8ef; border: 1px solid #ccebd7; }
-    .secure-note {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 7px;
-      margin-top: 19px;
-      color: #9aa3af;
-      font-size: 10px;
-    }
-    .secure-note svg { width: 13px; height: 13px; }
-
-    #dashboard { display: none; width: min(100%, 1080px); }
-    .dashboard-card {
-      padding: clamp(26px, 4vw, 42px);
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 18px;
-      color: #172033;
-      background: rgba(255,253,249,.97);
-      box-shadow: 0 24px 90px rgba(0,0,0,.38);
-    }
-    .dashboard-card h2 { margin: 0 0 10px; font: 600 30px var(--font-display); }
-    .dashboard-card p { color: #718096; line-height: 1.7; font-size: 14px; }
-    .account-info {
-      margin: 22px 0;
-      padding: 17px;
-      border-radius: 10px;
-      background: #f2f5f8;
-      color: #465367;
-      font-size: 13px;
-      line-height: 2;
-      overflow-wrap: anywhere;
-    }
-    .status {
-      display: inline-block;
-      margin: 7px 0 2px;
-      padding: 6px 10px;
-      border-radius: 20px;
-      color: #176b3a;
-      background: #e5f6eb;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .1em;
-    }
-    .logout-button {
-      min-height: 47px;
-      padding: 0 23px;
-      border: 0;
-      border-radius: 8px;
-      color: #fff;
-      background: #142238;
-      font: 700 11px var(--font-body);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .site-footer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 58px;
-      padding: 14px 20px;
-      border-top: 1px solid rgba(255,255,255,.08);
-      color: rgba(255,255,255,.48);
-      font-size: 10px;
-      letter-spacing: .08em;
-      text-align: center;
-    }
-
-    @media (max-width: 820px) {
-      .site-header { min-height: 76px; padding: 12px 22px; flex-wrap: wrap; }
-      .brand img { width: 47px; height: 47px; }
-      .header-nav { order: 3; width: 100%; gap: 18px; padding-top: 3px; }
-      .header-label { margin-left: auto; }
-      .login-layout { max-width: 500px; grid-template-columns: 1fr; gap: 28px; }
-      .intro { max-width: 500px; text-align: center; margin: 0 auto; }
-      .eyebrow { justify-content: center; }
-      .intro h1 { margin: 15px auto 12px; font-size: clamp(35px, 8vw, 49px); }
-      .intro p { margin: 0 auto; font-size: 13px; }
-      .scripture-quote { display: none; }
-      .main-content { padding-top: 38px; padding-bottom: 45px; }
-      .login-wrap { max-width: 440px; margin: 0 auto; }
-    }
-    @media (max-width: 480px) {
-      .site-header { min-height: 70px; padding: 10px 16px; }
-      .brand { gap: 9px; }
-      .brand img { width: 42px; height: 42px; }
-      .brand-copy strong { font-size: 14px; }
-      .brand-copy small { font-size: 8px; letter-spacing: .14em; }
-      .header-label { font-size: 8px; letter-spacing: .1em; }
-      .header-nav { gap: 12px; }
-      .header-nav a { font-size: 8px; letter-spacing: .08em; }
-      .main-content { padding: 30px 16px 38px; }
-      .login-layout { gap: 25px; }
-      .intro h1 { font-size: 37px; }
-      .intro p { font-size: 12px; line-height: 1.7; }
-      .login-card { padding: 27px 22px; }
-      .login-card h2 { font-size: 28px; }
-      .form-options { align-items: flex-start; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
+    @media(max-width:420px) {
+      .brand img { width:43px; height:43px; }
+      .brand-copy strong { font-size:13px; }
+      .brand-copy small { font-size:8px; }
+      .header-nav a { font-size:9px; letter-spacing:.04em; }
+      .header-label { font-size:8px; }
+      .scripture-panel { min-height:32svh; }
+      .site-footer { font-size:10px; }
     }
   </style>
 </head>
 
 <body>
-  <div class="scene" aria-hidden="true">
-    <img class="scene-image"
-      src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0009_uekhmr.jpg"
-      alt="">
-    <div class="scripture-field">
-      <div class="verse-track">
-        <span>“The Lord is my light and my salvation; <em>whom shall I fear?</em>” — Psalm 27:1</span>
-        <span>“The Lord is my light and my salvation; <em>whom shall I fear?</em>” — Psalm 27:1</span>
-      </div>
-      <div class="verse-track reverse">
-        <span>“When you pass through the waters, <em>I will be with you.</em>” — Isaiah 43:2</span>
-        <span>“When you pass through the waters, <em>I will be with you.</em>” — Isaiah 43:2</span>
-      </div>
-      <div class="verse-track">
-        <span>“They that wait upon the Lord shall renew their strength.” — Isaiah 40:31</span>
-        <span>“They that wait upon the Lord shall renew their strength.” — Isaiah 40:31</span>
-      </div>
-      <div class="verse-track reverse">
-        <span>“The entrance of thy words giveth light.” — Psalm 119:130</span>
-        <span>“The entrance of thy words giveth light.” — Psalm 119:130</span>
-      </div>
-      <div class="verse-track">
-        <span>“Be strong and of a good courage; <em>be not afraid.</em>” — Joshua 1:9</span>
-        <span>“Be strong and of a good courage; <em>be not afraid.</em>” — Joshua 1:9</span>
-      </div>
-    </div>
-    <div class="flame-bed"></div>
-  </div>
+  <div class="scene" aria-hidden="true"></div>
 
   <div class="page-shell">
     <header class="site-header">
@@ -602,7 +105,7 @@
       <nav class="header-nav" aria-label="Main navigation">
         <a href="../about.html">About</a>
         <a href="../view.html">Sermons</a>
-        <a href="../FFF.html">FFF</a>
+        <a href="../scholarship.html">Scholarship</a>
         <a href="../blog.html">Blog</a>
         <a href="../contact.html">Contact</a>
       </nav>
@@ -611,16 +114,11 @@
 
     <main class="main-content">
       <div class="login-layout" id="loginLayout">
-        <section class="intro" aria-label="Administration portal introduction">
-          <span class="eyebrow">Authorised access only</span>
-          <h1>Faithful service.<br><span>Purposeful impact.</span></h1>
-          <p>
-            Welcome to the official administration portal. Sign in with your
-            authorised account to manage the website’s published content and resources.
-          </p>
-          <div class="scripture-quote">
-            “Let all things be done decently and in order.”
-            <small>1 Corinthians 14:40</small>
+        <section class="scripture-panel" aria-label="Bible scripture">
+          <img class="scripture-image" src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0009_uekhmr.jpg" alt="">
+          <div class="verse-card" aria-live="polite">
+            <p id="verseText">“The Lord is my light and my salvation; whom shall I fear?”</p>
+            <span id="verseReference">Psalm 27:1</span>
           </div>
         </section>
 
@@ -678,28 +176,13 @@
         </div>
       </div>
 
-      <section id="dashboard" aria-live="polite">
-        <div class="dashboard-card">
-          <span class="card-kicker">Access verified</span>
-          <h2>Welcome to the administration portal</h2>
-          <span class="status">AUTHENTICATED</span>
-          <div class="account-info">
-            <div><strong>Email:</strong> <span id="accountEmail"></span></div>
-            <div><strong>Role:</strong> <span id="accountRole"></span></div>
-            <div><strong>Account status:</strong> Active</div>
-          </div>
-          <p>
-            Your administrator identity and role have been verified. The role-specific
-            dashboard modules will be connected in the next development step.
-          </p>
-          <button class="logout-button" id="logoutButton">Sign out</button>
-        </div>
-      </section>
+
     </main>
 
     <footer class="site-footer">
-      Prophet Samuel Adegboyega &copy; <span id="year" style="margin:0 4px"></span>
-      &nbsp;|&nbsp; Restricted Administration Access
+      Copyright &copy; 2026 Prophet Samuel Adegboyega
+      &nbsp;|&nbsp; Managed by TRIANGLETECH
+      &nbsp;|&nbsp; 09056658964
     </footer>
   </div>
 
@@ -722,12 +205,10 @@
 
     const loginLayout = document.getElementById("loginLayout");
     const loginSection = document.getElementById("loginSection");
-    const dashboard = document.getElementById("dashboard");
     const loginForm = document.getElementById("loginForm");
     const loginButton = document.getElementById("loginButton");
     const message = document.getElementById("message");
 
-    document.getElementById("year").textContent = new Date().getFullYear();
 
     function showMessage(text, type = "error") {
       message.textContent = text;
@@ -784,18 +265,14 @@
 
     async function displayAdministrator(user) {
       try {
-        const permissions = await verifyAdministrator(user);
-
-        document.getElementById("accountEmail").textContent = user.email || "Administrator";
-        document.getElementById("accountRole").textContent = permissions.role;
-
-        loginLayout.style.display = "none";
-        dashboard.style.display = "block";
+        await verifyAdministrator(user);
+        // The role-based admin dashboard will live at this route.
+        // Do not send administrators to the legacy password-only adminblog page.
+        window.location.replace("../admin.html");
       } catch (error) {
         console.error("Administrator verification:", error);
         await auth.signOut();
         loginLayout.style.display = "grid";
-        dashboard.style.display = "none";
         showMessage(error.message || "Administrator verification failed.");
       }
     }
@@ -868,23 +345,36 @@
       this.setAttribute("aria-label", showing ? "Show password" : "Hide password");
     });
 
+    const scriptureSlides = [
+      { text: "The Lord is my light and my salvation; whom shall I fear?", ref: "Psalm 27:1" },
+      { text: "When thou passest through the waters, I will be with thee.", ref: "Isaiah 43:2" },
+      { text: "They that wait upon the Lord shall renew their strength.", ref: "Isaiah 40:31" },
+      { text: "The entrance of thy words giveth light.", ref: "Psalm 119:130" },
+      { text: "Be strong and of a good courage; be not afraid.", ref: "Joshua 1:9" },
+      { text: "Let all things be done decently and in order.", ref: "1 Corinthians 14:40" }
+    ];
+    let scriptureIndex = 0;
+    window.setInterval(() => {
+      const verseText = document.getElementById("verseText");
+      const verseReference = document.getElementById("verseReference");
+      if (!verseText || !verseReference) return;
+      verseText.classList.add("leaving");
+      window.setTimeout(() => {
+        scriptureIndex = (scriptureIndex + 1) % scriptureSlides.length;
+        verseText.textContent = "“" + scriptureSlides[scriptureIndex].text + "”";
+        verseReference.textContent = scriptureSlides[scriptureIndex].ref;
+        verseText.classList.remove("leaving");
+      }, 450);
+    }, 3800);
+
     auth.onAuthStateChanged(async function(user) {
       if (user) {
         await displayAdministrator(user);
       } else {
         loginLayout.style.display = "grid";
-        dashboard.style.display = "none";
       }
     });
 
-    document.getElementById("logoutButton").addEventListener("click", async function() {
-      try {
-        await auth.signOut();
-      } catch (error) {
-        console.error("Logout error:", error);
-        alert("Unable to sign out. Please try again.");
-      }
-    });
   </script>
 </body>
 </html>
