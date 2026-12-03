@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b132b">
+  <title>Admin Dashboard | Prophet Samuel Adegboyega</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --navy:#0b132b;
+      --blue:#087fc3;
+      --ink:#172033;
+      --muted:#667085;
+      --line:#e1e5eb;
+      --paper:#f4f6f8;
+      --white:#fff;
+      --font:Inter,Arial,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; font-family:var(--font); color:var(--ink); background:var(--paper); }
+    body { min-height:100vh; }
+    button,input,textarea,select { font:inherit; }
+    button { cursor:pointer; }
+    .hidden { display:none !important; }
+    .checking { min-height:100vh; display:grid; place-items:center; padding:24px; color:var(--muted); text-align:center; }
+    .checking-inner { width:min(100%,360px); padding:30px; background:#fff; border:1px solid var(--line); }
+    .checking-mark { width:28px; height:28px; margin:0 auto 16px; border:3px solid #dbe6ef; border-top-color:var(--blue); border-radius:50%; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .topbar { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px clamp(16px,4vw,54px); background:var(--navy); color:#fff; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand img { width:48px; height:48px; border-radius:50%; object-fit:contain; background:#fff; }
+    .brand-copy { min-width:0; }
+    .brand-copy strong { display:block; font-size:clamp(13px,1.5vw,17px); line-height:1.25; font-weight:700; }
+    .brand-copy span { display:block; margin-top:4px; color:#cbd5e1; font-size:9px; letter-spacing:.15em; text-transform:uppercase; }
+    .top-actions { display:flex; align-items:center; gap:14px; }
+    .user-meta { text-align:right; }
+    .user-meta strong { display:block; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; font-weight:600; }
+    .user-meta span { display:block; margin-top:4px; color:#cbd5e1; font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
+    .logout { min-height:38px; padding:0 15px; border:1px solid #63708b; border-radius:2px; background:transparent; color:#fff; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .logout:hover { background:#fff; color:var(--navy); }
+
+    .app-shell { display:grid; grid-template-columns:240px minmax(0,1fr); min-height:calc(100vh - 76px); }
+    .sidebar { padding:26px 16px; background:#fff; border-right:1px solid var(--line); }
+    .side-label { margin:0 12px 12px; color:#8791a2; font-size:9px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    .side-nav { display:grid; gap:5px; }
+    .nav-button { width:100%; min-height:43px; display:flex; align-items:center; gap:12px; padding:0 12px; border:0; border-left:3px solid transparent; background:transparent; color:#475467; text-align:left; font-size:12px; font-weight:600; }
+    .nav-button:hover { background:#f5f8fb; color:var(--navy); }
+    .nav-button.active { border-left-color:var(--blue); background:#eef6fb; color:var(--navy); }
+    .nav-mark { width:7px; height:7px; border:1.5px solid currentColor; display:inline-block; flex:0 0 auto; }
+    .sidebar-note { margin:32px 10px 0; padding-top:18px; border-top:1px solid var(--line); color:#7b8493; font-size:10px; line-height:1.7; }
+
+    .main { min-width:0; padding:clamp(20px,3vw,38px); }
+    .page-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:26px; }
+    .eyebrow { margin:0 0 8px; color:var(--blue); font-size:9px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:0; color:#101828; font-size:clamp(23px,2.4vw,30px); line-height:1.2; font-weight:700; letter-spacing:-.035em; }
+    .page-subtitle { margin:9px 0 0; color:var(--muted); font-size:12px; line-height:1.6; }
+    .primary-button { min-height:42px; padding:0 17px; border:1px solid var(--navy); border-radius:2px; background:var(--navy); color:#fff; font-size:11px; font-weight:700; letter-spacing:.04em; }
+    .primary-button:hover { background:#17264a; }
+    .secondary-button { min-height:38px; padding:0 13px; border:1px solid #cbd2dc; border-radius:2px; background:#fff; color:#344054; font-size:11px; font-weight:700; }
+    .secondary-button:hover { border-color:var(--blue); color:var(--blue); }
+    .danger-button { min-height:36px; padding:0 12px; border:1px solid #e5b9b9; border-radius:2px; background:#fff; color:#a12c2c; font-size:10px; font-weight:700; }
+    .danger-button:hover { background:#fff5f5; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin-bottom:24px; }
+    .stat-card { min-height:116px; padding:19px 20px; border:1px solid var(--line); background:#fff; }
+    .stat-card span { display:block; color:#667085; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .stat-card strong { display:block; margin-top:14px; color:#101828; font-size:29px; line-height:1; font-weight:700; }
+    .panel { border:1px solid var(--line); background:#fff; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:18px 20px; border-bottom:1px solid var(--line); }
+    .panel-head h2 { margin:0; color:#101828; font-size:13px; font-weight:700; }
+    .panel-head p { margin:5px 0 0; color:var(--muted); font-size:10px; }
+    .panel-body { padding:18px 20px; }
+    .empty-state,.loading-state { padding:44px 18px; color:var(--muted); text-align:center; font-size:12px; line-height:1.7; }
+    .table-wrap { width:100%; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:620px; }
+    th { padding:12px 14px; background:#f8fafb; color:#667085; font-size:9px; font-weight:800; text-align:left; letter-spacing:.1em; text-transform:uppercase; }
+    td { padding:14px; border-top:1px solid #edf0f3; color:#344054; font-size:11px; vertical-align:middle; }
+    td strong { color:#172033; font-size:11px; font-weight:700; }
+    .post-title-cell { max-width:360px; }
+    .post-title-cell strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .post-title-cell span { display:block; margin-top:5px; color:#8791a2; font-size:10px; }
+    .row-actions { display:flex; gap:7px; }
+    .text-button { padding:6px 9px; border:1px solid #d7dde5; background:#fff; color:#344054; font-size:10px; font-weight:700; }
+    .text-button:hover { border-color:var(--blue); color:var(--blue); }
+    .toolbar-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:15px; }
+    .search-input { width:min(100%,300px); min-height:40px; padding:0 12px; border:1px solid #cbd2dc; border-radius:2px; background:#fff; color:#101828; font-size:11px; outline:none; }
+    .search-input:focus,.field-control:focus { border-color:var(--blue); outline:2px solid #e1f1fa; }
+    .form-panel { margin-bottom:22px; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .field { min-width:0; }
+    .field.full { grid-column:1/-1; }
+    .field label { display:block; margin-bottom:7px; color:#344054; font-size:10px; font-weight:700; }
+    .field-control { width:100%; min-height:42px; padding:10px 12px; border:1px solid #cbd2dc; border-radius:2px; background:#fff; color:#101828; font-size:12px; outline:none; }
+    textarea.field-control { min-height:92px; resize:vertical; line-height:1.6; }
+    .helper { margin:6px 0 0; color:#8791a2; font-size:10px; line-height:1.5; }
+    .image-row { display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px; }
+    .image-preview { width:150px; height:94px; border:1px solid var(--line); object-fit:cover; }
+    .upload-button { min-height:40px; padding:0 13px; border:1px solid #cbd2dc; background:#f8fafb; color:#344054; font-size:10px; font-weight:700; }
+    .editor-toolbar { display:flex; flex-wrap:wrap; gap:5px; padding:8px; border:1px solid #cbd2dc; border-bottom:0; background:#f8fafb; }
+    .editor-toolbar button { min-width:34px; min-height:31px; padding:0 8px; border:1px solid #d8dee7; background:#fff; color:#344054; font-size:10px; font-weight:700; }
+    .editor-toolbar button:hover { border-color:var(--blue); color:var(--blue); }
+    #richEditor { min-height:300px; padding:18px; border:1px solid #cbd2dc; outline:none; background:#fff; color:#344054; font-family:Georgia,serif; font-size:15px; line-height:1.85; }
+    #richEditor:focus { border-color:var(--blue); }
+    #richEditor h1,#richEditor h2,#richEditor h3 { color:var(--navy); line-height:1.35; }
+    #richEditor img { max-width:100%; height:auto; }
+    #richEditor blockquote { margin:18px 0; padding:10px 16px; border-left:3px solid var(--blue); background:#f6f8fa; color:#475467; }
+    .form-actions { display:flex; flex-wrap:wrap; gap:9px; padding-top:18px; border-top:1px solid var(--line); }
+    .status-message { display:none; margin:0 0 16px; padding:11px 13px; border:1px solid #e6c4c4; background:#fff5f5; color:#982b2b; font-size:11px; line-height:1.5; }
+    .status-message.show { display:block; }
+    .status-message.success { border-color:#b7d8c1; background:#f1faf3; color:#216b39; }
+    .toast { position:fixed; right:20px; bottom:20px; z-index:100; max-width:min(380px,calc(100vw - 40px)); padding:13px 16px; background:var(--navy); color:#fff; font-size:11px; line-height:1.5; box-shadow:0 8px 25px rgba(16,24,40,.16); }
+    .footer { padding:20px; color:#8791a2; text-align:center; font-size:10px; line-height:1.7; }
+
+    @media(max-width:900px) {
+      .app-shell { grid-template-columns:1fr; }
+      .sidebar { padding:10px 14px; border-right:0; border-bottom:1px solid var(--line); }
+      .side-label,.sidebar-note { display:none; }
+      .side-nav { display:flex; gap:7px; overflow-x:auto; }
+      .nav-button { width:auto; min-width:max-content; min-height:39px; border-left:0; border-bottom:2px solid transparent; padding:0 12px; }
+      .nav-button.active { border-left:0; border-bottom-color:var(--blue); }
+      .main { padding:22px 18px; }
+    }
+    @media(max-width:600px) {
+      .topbar { align-items:flex-start; padding:12px 14px; }
+      .brand img { width:42px; height:42px; }
+      .brand-copy strong { font-size:12px; }
+      .brand-copy span { font-size:8px; }
+      .top-actions { gap:8px; }
+      .user-meta strong { max-width:125px; font-size:10px; }
+      .user-meta span { font-size:8px; }
+      .logout { min-height:34px; padding:0 9px; font-size:9px; }
+      .stats { grid-template-columns:1fr 1fr; gap:9px; }
+      .stat-card { min-height:95px; padding:15px; }
+      .stat-card:last-child { grid-column:1/-1; }
+      .stat-card strong { font-size:24px; }
+      .page-heading { flex-direction:column; align-items:stretch; }
+      .page-heading .primary-button { align-self:flex-start; }
+      .toolbar-row { align-items:stretch; flex-direction:column; }
+      .search-input { width:100%; }
+      .form-grid { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      .panel-head,.panel-body { padding:15px; }
+      .main { padding:19px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="checking" class="checking">
+    <div class="checking-inner">
+      <div class="checking-mark"></div>
+      <strong style="display:block;color:#172033;font-size:13px;">Verifying administrator access</strong>
+      <p style="margin:8px 0 0;font-size:11px;">Please wait while your account is checked.</p>
+    </div>
+  </div>
+
+  <div id="dashboardApp" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <img src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0013_oun8xd.jpg" alt="Prophet Samuel Adegboyega logo">
+        <div class="brand-copy">
+          <strong>Prophet Samuel Adegboyega</strong>
+          <span>Administration</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="user-meta">
+          <strong id="adminEmail">Administrator</strong>
+          <span id="adminRole">Administrator</span>
+        </div>
+        <button class="logout" id="logoutButton" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <p class="side-label">Workspace</p>
+        <nav class="side-nav" aria-label="Admin navigation">
+          <button class="nav-button active" type="button" data-view="overview"><span class="nav-mark"></span>Overview</button>
+          <button class="nav-button" type="button" data-view="blog"><span class="nav-mark"></span>Blog Management</button>
+        </nav>
+        <div class="sidebar-note">Administrator access is verified through Firebase Authentication and the administrator profile assigned to your account.</div>
+      </aside>
+
+      <main class="main">
+        <section id="overviewView" class="view">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Administration / Overview</p>
+              <h1>Dashboard</h1>
+              <p class="page-subtitle">A current view of the website content managed through this portal.</p>
+            </div>
+            <button class="primary-button" type="button" id="overviewNewPost">Create blog post</button>
+          </div>
+
+          <div class="stats">
+            <article class="stat-card"><span>Total blog posts</span><strong id="totalPosts">—</strong></article>
+            <article class="stat-card"><span>Latest published</span><strong id="latestPostDate" style="font-size:16px;line-height:1.35;">—</strong></article>
+            <article class="stat-card"><span>Administrator role</span><strong id="roleStat" style="font-size:17px;line-height:1.35;">—</strong></article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h2>Recently published posts</h2><p>Live records retrieved from the website's posts collection.</p></div>
+              <button class="secondary-button" type="button" id="viewAllPosts">View all posts</button>
+            </div>
+            <div id="recentPosts" class="loading-state">Loading published posts…</div>
+          </section>
+        </section>
+
+        <section id="blogView" class="view hidden">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Content / Blog</p>
+              <h1>Blog Management</h1>
+              <p class="page-subtitle">Create, update and remove articles published on the public website.</p>
+            </div>
+            <button class="primary-button" type="button" id="newPostButton">New post</button>
+          </div>
+
+          <section id="editorPanel" class="panel form-panel hidden">
+            <div class="panel-head">
+              <div><h2 id="editorHeading">Create a blog post</h2><p>Fields follow the existing public blog post structure.</p></div>
+              <button class="secondary-button" type="button" id="closeEditorTop">Close editor</button>
+            </div>
+            <div class="panel-body">
+              <div id="formMessage" class="status-message" role="alert"></div>
+              <form id="postForm">
+                <input type="hidden" id="editingPostId">
+                <div class="form-grid">
+                  <div class="field full">
+                    <label for="postTitle">Post title *</label>
+                    <input class="field-control" id="postTitle" maxlength="180" required placeholder="Enter the main heading">
+                  </div>
+                  <div class="field full">
+                    <label for="postSubheading">Subheading</label>
+                    <input class="field-control" id="postSubheading" maxlength="220" placeholder="Optional supporting heading">
+                  </div>
+                  <div class="field full">
+                    <label>Featured image</label>
+                    <div class="image-row">
+                      <div>
+                        <input class="field-control" id="postImage" type="url" placeholder="Paste an image URL or upload an image">
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                          <button class="upload-button" type="button" id="uploadFeaturedButton">Upload image</button>
+                          <button class="secondary-button hidden" type="button" id="removeImageButton">Remove image</button>
+                        </div>
+                        <input id="featuredFile" type="file" accept="image/*" class="hidden">
+                        <p class="helper">Images are uploaded to the existing Cloudinary account.</p>
+                      </div>
+                      <img id="imagePreview" class="image-preview hidden" alt="Featured image preview">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="postDate">Date label</label>
+                    <input class="field-control" id="postDate" placeholder="e.g. December 2026">
+                  </div>
+                  <div class="field">
+                    <label for="postCategory">Category</label>
+                    <select class="field-control" id="postCategory">
+                      <option value="">Select category</option>
+                      <option>Daily Inspiration</option>
+                      <option>Prophetic Declaration</option>
+                      <option>Spiritual Teaching</option>
+                      <option>Prayer &amp; Fasting</option>
+                      <option>Testimony</option>
+                      <option>Leadership</option>
+                      <option>Faith</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label for="postExcerpt">First paragraph excerpt *</label>
+                    <textarea class="field-control" id="postExcerpt" required placeholder="This excerpt appears in the website's post preview."></textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="postExcerpt2">Second paragraph excerpt</label>
+                    <textarea class="field-control" id="postExcerpt2" placeholder="Optional continuation of the public preview."></textarea>
+                  </div>
+                  <div class="field full">
+                    <label>Full blog content *</label>
+                    <div class="editor-toolbar" aria-label="Text formatting">
+                      <button type="button" data-command="bold"><strong>B</strong></button>
+                      <button type="button" data-command="italic"><em>I</em></button>
+                      <button type="button" data-command="underline"><u>U</u></button>
+                      <button type="button" data-command="insertUnorderedList">Bullets</button>
+                      <button type="button" data-command="insertOrderedList">Numbered list</button>
+                      <button type="button" data-command="formatBlock" data-value="h2">Heading</button>
+                      <button type="button" data-command="formatBlock" data-value="blockquote">Quote</button>
+                      <button type="button" data-command="undo">Undo</button>
+                      <button type="button" data-command="redo">Redo</button>
+                    </div>
+                    <div id="richEditor" contenteditable="true" role="textbox" aria-multiline="true"><p>Start writing the full blog post here.</p></div>
+                    <p class="helper">Select text before applying formatting. The saved content uses the existing blog.html content field.</p>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="primary-button" id="savePostButton" type="submit">Publish post</button>
+                  <button class="secondary-button" id="cancelEditorButton" type="button">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h2>Published posts</h2><p id="postCountLabel">Loading records…</p></div>
+              <button class="secondary-button" id="refreshPostsButton" type="button">Refresh</button>
+            </div>
+            <div class="panel-body">
+              <div class="toolbar-row">
+                <input id="postSearch" class="search-input" type="search" placeholder="Search by title or category">
+                <span id="syncStatus" style="color:#667085;font-size:10px;">Connecting to Firebase</span>
+              </div>
+              <div id="postsTable" class="loading-state">Loading posts…</div>
+            </div>
+          </section>
+        </section>
+
+        <footer class="footer">Copyright &copy; 2026 Prophet Samuel Adegboyega &nbsp;|&nbsp; Managed by TRIANGLETECH</footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCo6bD1yB9SHG4Iem-MhniQ4YyOEQv-_YA",
+      authDomain: "spacchat-e35b8.firebaseapp.com",
+      databaseURL: "https://spacchat-e35b8-default-rtdb.firebaseio.com",
+      projectId: "spacchat-e35b8",
+      storageBucket: "spacchat-e35b8.firebasestorage.app",
+      messagingSenderId: "407081887262",
+      appId: "1:407081887262:web:62879d6d38f6482982700f",
+      measurementId: "G-T7KFRFZH7H"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const CLOUDINARY_CLOUD = "dmbjrohtn";
+    const CLOUDINARY_PRESET = "pelumi";
+    let currentAdmin = null;
+    let currentRole = null;
+    let posts = [];
+    let postsUnsubscribe = null;
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(message) {
+      $("toast").textContent = message;
+      $("toast").classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 3200);
+    }
+
+    function setFormMessage(message, success = false) {
+      const el = $("formMessage");
+      el.textContent = message;
+      el.className = "status-message show" + (success ? " success" : "");
+    }
+
+    function clearFormMessage() {
+      $("formMessage").textContent = "";
+      $("formMessage").className = "status-message";
+    }
+
+    async function verifyAdministrator(user) {
+      const profileSnapshot = await db.collection("users").doc(user.uid).get();
+      if (!profileSnapshot.exists) throw new Error("No administrator profile is assigned to this account.");
+
+      const profile = profileSnapshot.data();
+      if (profile.active !== true || profile.uid !== user.uid) {
+        throw new Error("This administrator account is inactive or could not be verified.");
+      }
+
+      if (profile.role === "super_admin") {
+        const configSnapshot = await db.collection("adminConfig").doc("superAdmins").get();
+        if (!configSnapshot.exists) throw new Error("Super Admin configuration could not be verified.");
+        const config = configSnapshot.data();
+        const authorised = user.uid === config.primaryUid ||
+          (typeof config.secondaryUid === "string" && user.uid === config.secondaryUid);
+        if (!authorised) throw new Error("This account is not an authorised Super Admin.");
+        return { label: "Super Admin", level: "super_admin" };
+      }
+
+      if (profile.role === "content_admin") return { label: "Content Admin", level: "content_admin" };
+      throw new Error("This account does not have an authorised administrator role.");
+    }
+
+    function showDashboard(user, role) {
+      currentAdmin = user;
+      currentRole = role;
+      $("adminEmail").textContent = user.email || "Administrator";
+      $("adminRole").textContent = role.label;
+      $("roleStat").textContent = role.label;
+      $("checking").classList.add("hidden");
+      $("dashboardApp").classList.remove("hidden");
+      subscribeToPosts();
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      })[char]);
+    }
+
+    function formatDate(value) {
+      if (!value) return "—";
+      const date = value.toDate ? value.toDate() : new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return date.toLocaleDateString(undefined, { day:"numeric", month:"short", year:"numeric" });
+    }
+
+    function subscribeToPosts() {
+      if (postsUnsubscribe) postsUnsubscribe();
+      $("syncStatus").textContent = "Connecting to Firebase";
+      postsUnsubscribe = db.collection("posts").orderBy("publishedAt", "desc").onSnapshot((snapshot) => {
+        posts = snapshot.docs.map((doc) => ({ id:doc.id, ...doc.data() }));
+        $("syncStatus").textContent = "Live data connected";
+        renderDashboardData();
+        renderPostsTable();
+      }, (error) => {
+        console.error("Posts subscription failed:", error);
+        $("syncStatus").textContent = "Unable to load posts";
+        $("postsTable").innerHTML = '<div class="empty-state">Posts could not be loaded. Check the connection and Firestore permissions, then try again.</div>';
+        $("recentPosts").textContent = "The post summary is currently unavailable.";
+        $("postCountLabel").textContent = "Could not load records";
+      });
+    }
+
+    function renderDashboardData() {
+      $("totalPosts").textContent = posts.length;
+      $("latestPostDate").textContent = posts.length ? formatDate(posts[0].publishedAt || posts[0].date) : "No posts yet";
+      const recent = posts.slice(0, 5);
+      if (!recent.length) {
+        $("recentPosts").innerHTML = '<div class="empty-state">No blog posts have been published yet.</div>';
+      } else {
+        $("recentPosts").innerHTML = '<div class="table-wrap"><table><thead><tr><th>Post</th><th>Category</th><th>Date</th></tr></thead><tbody>' +
+          recent.map(post => '<tr><td class="post-title-cell"><strong>' + escapeHTML(post.title || "Untitled") + '</strong><span>' + escapeHTML(post.subheading || "") + '</span></td><td>' + escapeHTML(post.category || "Uncategorised") + '</td><td>' + escapeHTML(formatDate(post.publishedAt || post.date)) + '</td></tr>').join("") +
+          '</tbody></table></div>';
+      }
+    }
+
+    function renderPostsTable() {
+      const query = $("postSearch").value.trim().toLowerCase();
+      const filtered = posts.filter(post =>
+        String(post.title || "").toLowerCase().includes(query) ||
+        String(post.category || "").toLowerCase().includes(query)
+      );
+      $("postCountLabel").textContent = posts.length + (posts.length === 1 ? " post" : " posts");
+      if (!filtered.length) {
+        $("postsTable").innerHTML = '<div class="empty-state">' + (posts.length ? "No posts match your search." : "No posts have been published yet. Select New post to create one.") + '</div>';
+        return;
+      }
+      $("postsTable").innerHTML = '<div class="table-wrap"><table><thead><tr><th>Article</th><th>Category</th><th>Published</th><th>Actions</th></tr></thead><tbody>' +
+        filtered.map(post => '<tr><td class="post-title-cell"><strong>' + escapeHTML(post.title || "Untitled") + '</strong><span>' + escapeHTML(post.subheading || "") + '</span></td><td>' + escapeHTML(post.category || "—") + '</td><td>' + escapeHTML(formatDate(post.publishedAt || post.date)) + '</td><td><div class="row-actions"><button class="text-button" type="button" data-edit="' + escapeHTML(post.id) + '">Edit</button><button class="danger-button" type="button" data-delete="' + escapeHTML(post.id) + '">Delete</button></div></td></tr>').join("") +
+        '</tbody></table></div>';
+    }
+
+    function switchView(view) {
+      $("overviewView").classList.toggle("hidden", view !== "overview");
+      $("blogView").classList.toggle("hidden", view !== "blog");
+      document.querySelectorAll(".nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === view));
+      if (view === "blog") renderPostsTable();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+
+    function openEditor(post = null) {
+      clearFormMessage();
+      $("editorPanel").classList.remove("hidden");
+      $("editorHeading").textContent = post ? "Edit blog post" : "Create a blog post";
+      $("editingPostId").value = post ? post.id : "";
+      $("postTitle").value = post?.title || "";
+      $("postSubheading").value = post?.subheading || "";
+      $("postImage").value = post?.image || "";
+      $("postDate").value = post?.date || "";
+      $("postCategory").value = post?.category || "";
+      $("postExcerpt").value = post?.excerpt || "";
+      $("postExcerpt2").value = post?.excerpt2 || "";
+      $("richEditor").innerHTML = post?.content || "<p>Start writing the full blog post here.</p>";
+      updateImagePreview();
+      $("savePostButton").textContent = post ? "Save changes" : "Publish post";
+      $("editorPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    function closeEditor() {
+      $("editorPanel").classList.add("hidden");
+      $("postForm").reset();
+      $("editingPostId").value = "";
+      $("richEditor").innerHTML = "<p>Start writing the full blog post here.</p>";
+      $("imagePreview").classList.add("hidden");
+      $("removeImageButton").classList.add("hidden");
+      clearFormMessage();
+    }
+
+    function updateImagePreview() {
+      const url = $("postImage").value.trim();
+      if (url) {
+        $("imagePreview").src = url;
+        $("imagePreview").classList.remove("hidden");
+        $("removeImageButton").classList.remove("hidden");
+      } else {
+        $("imagePreview").removeAttribute("src");
+        $("imagePreview").classList.add("hidden");
+        $("removeImageButton").classList.add("hidden");
+      }
+    }
+
+    async function uploadImage(file) {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        setFormMessage("Choose a valid image file.");
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setFormMessage("The image must be 10MB or smaller.");
+        return;
+      }
+      $("uploadFeaturedButton").disabled = true;
+      $("uploadFeaturedButton").textContent = "Uploading…";
+      clearFormMessage();
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("upload_preset", CLOUDINARY_PRESET);
+        formData.append("folder", "spac/blog");
+        const response = await fetch("https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD + "/image/upload", {
+          method:"POST", body:formData
+        });
+        const result = await response.json();
+        if (!response.ok || !result.secure_url) throw new Error(result.error?.message || "Image upload failed.");
+        $("postImage").value = result.secure_url;
+        updateImagePreview();
+        showToast("Featured image uploaded.");
+      } catch (error) {
+        console.error("Cloudinary upload:", error);
+        setFormMessage(error.message || "Image upload failed. You can also paste an image URL.");
+      } finally {
+        $("uploadFeaturedButton").disabled = false;
+        $("uploadFeaturedButton").textContent = "Upload image";
+        $("featuredFile").value = "";
+      }
+    }
+
+    async function savePost(event) {
+      event.preventDefault();
+      if (!currentAdmin || !currentRole) return;
+      const title = $("postTitle").value.trim();
+      const excerpt = $("postExcerpt").value.trim();
+      const content = $("richEditor").innerHTML.trim();
+      if (!title || !excerpt || !content || content === "<p><br></p>") {
+        setFormMessage("Complete the post title, first paragraph excerpt and full blog content.");
+        return;
+      }
+
+      const postData = {
+        title,
+        subheading:$("postSubheading").value.trim(),
+        image:$("postImage").value.trim(),
+        date:$("postDate").value.trim(),
+        category:$("postCategory").value,
+        excerpt,
+        excerpt2:$("postExcerpt2").value.trim(),
+        content,
+        publishedAt:firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      const editId = $("editingPostId").value;
+      const saveButton = $("savePostButton");
+      saveButton.disabled = true;
+      saveButton.textContent = editId ? "Saving changes…" : "Publishing…";
+      clearFormMessage();
+
+      try {
+        if (editId) {
+          await db.collection("posts").doc(editId).update(postData);
+          showToast("Blog post updated successfully.");
+        } else {
+          await db.collection("posts").add(postData);
+          showToast("Blog post published successfully.");
+        }
+        closeEditor();
+        switchView("blog");
+      } catch (error) {
+        console.error("Save post:", error);
+        setFormMessage(error.code === "permission-denied"
+          ? "Firestore denied this action. Confirm that the published rules allow this administrator role to manage posts."
+          : (error.message || "The post could not be saved."));
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = editId ? "Save changes" : "Publish post";
+      }
+    }
+
+    async function deletePost(postId) {
+      const post = posts.find(item => item.id === postId);
+      if (!post) return;
+      if (!confirm('Delete "' + (post.title || "this post") + '" permanently? This cannot be undone.')) return;
+      try {
+        await db.collection("posts").doc(postId).delete();
+        showToast("Blog post deleted.");
+      } catch (error) {
+        console.error("Delete post:", error);
+        showToast(error.code === "permission-denied" ? "Your account is not permitted to delete posts." : "Could not delete this post.");
+      }
+    }
+
+    async function signOutAdmin() {
+      if (!confirm("Sign out of the administrator dashboard?")) return;
+      if (postsUnsubscribe) postsUnsubscribe();
+      await auth.signOut();
+      window.location.replace("admin/index.html");
+    }
+
+    document.querySelectorAll(".nav-button").forEach(button => {
+      button.addEventListener("click", () => switchView(button.dataset.view));
+    });
+    $("overviewNewPost").addEventListener("click", () => { switchView("blog"); openEditor(); });
+    $("newPostButton").addEventListener("click", () => openEditor());
+    $("viewAllPosts").addEventListener("click", () => switchView("blog"));
+    $("closeEditorTop").addEventListener("click", closeEditor);
+    $("cancelEditorButton").addEventListener("click", closeEditor);
+    $("postForm").addEventListener("submit", savePost);
+    $("logoutButton").addEventListener("click", signOutAdmin);
+    $("postSearch").addEventListener("input", renderPostsTable);
+    $("refreshPostsButton").addEventListener("click", () => {
+      if (postsUnsubscribe) postsUnsubscribe();
+      subscribeToPosts();
+    });
+    $("postImage").addEventListener("input", updateImagePreview);
+    $("uploadFeaturedButton").addEventListener("click", () => $("featuredFile").click());
+    $("featuredFile").addEventListener("change", event => uploadImage(event.target.files[0]));
+    $("removeImageButton").addEventListener("click", () => { $("postImage").value = ""; updateImagePreview(); });
+    $("postsTable").addEventListener("click", event => {
+      const editButton = event.target.closest("[data-edit]");
+      const deleteButton = event.target.closest("[data-delete]");
+      if (editButton) {
+        const post = posts.find(item => item.id === editButton.dataset.edit);
+        if (post) openEditor(post);
+      }
+      if (deleteButton) deletePost(deleteButton.dataset.delete);
+    });
+    document.querySelectorAll(".editor-toolbar [data-command]").forEach(button => {
+      button.addEventListener("click", () => {
+        $("richEditor").focus();
+        const command = button.dataset.command;
+        const value = button.dataset.value || null;
+        document.execCommand(command, false, value);
+      });
+    });
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        window.location.replace("admin/index.html");
+        return;
+      }
+      try {
+        const role = await verifyAdministrator(user);
+        showDashboard(user, role);
+      } catch (error) {
+        console.error("Dashboard access verification:", error);
+        await auth.signOut();
+        alert(error.message || "Administrator access could not be verified.");
+        window.location.replace("admin/index.html");
+      }
+    });
+  </script>
+</body>
+</html>
