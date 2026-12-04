@@ -573,8 +573,7 @@
         category:$("postCategory").value,
         excerpt,
         excerpt2:$("postExcerpt2").value.trim(),
-        content,
-        publishedAt:firebase.firestore.FieldValue.serverTimestamp()
+        content
       };
 
       const editId = $("editingPostId").value;
@@ -588,7 +587,10 @@
           await db.collection("posts").doc(editId).update(postData);
           showToast("Blog post updated successfully.");
         } else {
-          await db.collection("posts").add(postData);
+          await db.collection("posts").add({
+            ...postData,
+            publishedAt:firebase.firestore.FieldValue.serverTimestamp()
+          });
           showToast("Blog post published successfully.");
         }
         closeEditor();
