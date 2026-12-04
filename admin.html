@@ -152,6 +152,35 @@
       .panel-head,.panel-body { padding:15px; }
       .main { padding:19px 13px; }
     }
+
+    /* Video Management */
+    #videoThumbnailPreview { margin-top:12px; }
+    #videoThumbnailImage { display:block; object-fit:cover; aspect-ratio:16/9; }
+    #videoPublishedInput { width:17px; height:17px; accent-color:var(--blue); }
+    .video-table-thumb {
+      width:92px;
+      aspect-ratio:16/9;
+      object-fit:cover;
+      border-radius:7px;
+      display:block;
+      background:#eef1f5;
+    }
+    .video-title-cell { min-width:190px; }
+    .video-title-cell strong { display:block; color:var(--ink); }
+    .video-title-cell span { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .video-status {
+      display:inline-block;
+      padding:5px 9px;
+      border-radius:20px;
+      font-size:10px;
+      font-weight:700;
+    }
+    .video-status.published { background:#e7f7ee; color:#187443; }
+    .video-status.draft { background:#fff3dc; color:#946200; }
+    @media(max-width:600px) {
+      .video-table-thumb { width:72px; }
+    }
+
   </style>
 </head>
 <body>
@@ -187,6 +216,7 @@
         <nav class="side-nav" aria-label="Admin navigation">
           <button class="nav-button active" type="button" data-view="overview"><span class="nav-mark"></span>Overview</button>
           <button class="nav-button" type="button" data-view="blog"><span class="nav-mark"></span>Blog Management</button>
+          <button class="nav-button" type="button" data-view="videos"><span class="nav-mark"></span>Video Management</button>
         </nav>
         <div class="sidebar-note">Administrator access is verified through Firebase Authentication and the administrator profile assigned to your account.</div>
       </aside>
@@ -325,6 +355,133 @@
           </section>
         </section>
 
+
+        <section id="videosView" class="view hidden">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Content / Videos</p>
+              <h1>Video Management</h1>
+              <p class="page-subtitle">Manage sermons, conventions, teachings and other YouTube videos displayed on the public website.</p>
+            </div>
+            <button class="primary-button" type="button" id="newVideoButton">Add new video</button>
+          </div>
+
+          <section id="videoEditorPanel" class="panel form-panel hidden">
+            <div class="panel-head">
+              <div>
+                <h2 id="videoEditorHeading">Add a video</h2>
+                <p>Add a YouTube video and manage its publication status.</p>
+              </div>
+              <button class="secondary-button" type="button" id="closeVideoEditor">Close editor</button>
+            </div>
+
+            <div class="panel-body">
+              <div id="videoFormMessage" class="status-message" role="alert"></div>
+
+              <form id="videoForm">
+                <input type="hidden" id="editingVideoId">
+
+                <div class="form-grid">
+                  <div class="field full">
+                    <label for="videoTitleInput">Video title *</label>
+                    <input class="field-control" id="videoTitleInput" maxlength="180" required placeholder="Enter video title">
+                  </div>
+
+                  <div class="field full">
+                    <label for="videoUrlInput">YouTube video URL or ID *</label>
+                    <input class="field-control" id="videoUrlInput" required placeholder="https://www.youtube.com/watch?v=...">
+                  </div>
+
+                  <div class="field">
+                    <label for="videoCategoryInput">Category *</label>
+                    <select class="field-control" id="videoCategoryInput" required>
+                      <option value="">Select category</option>
+                      <option value="documentary">Documentary</option>
+                      <option value="convention">Convention</option>
+                      <option value="prophecy">Prophecy</option>
+                      <option value="service">Service</option>
+                      <option value="bible">Bible</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="videoDurationInput">Duration</label>
+                    <input class="field-control" id="videoDurationInput" maxlength="30" placeholder="e.g. 45:20">
+                  </div>
+
+                  <div class="field">
+                    <label for="videoDisplayViewsInput">Display label</label>
+                    <input class="field-control" id="videoDisplayViewsInput" maxlength="40" placeholder="e.g. 12.5k or Documentary">
+                  </div>
+                  <div class="field">
+                    <label for="videoDisplayDateInput">Display date</label>
+                    <input class="field-control" id="videoDisplayDateInput" maxlength="50" placeholder="e.g. June 2025">
+                  </div>
+                  <div class="field full">
+                    <label for="videoSpeakerInput">Speaker</label>
+                    <input class="field-control" id="videoSpeakerInput" maxlength="120" placeholder="e.g. Prophet Samuel Adegboyega">
+                  </div>
+                  <div class="field full">
+                    <label style="display:flex;align-items:center;gap:10px;">
+                      <input type="checkbox" id="videoFeaturedInput">
+                      Featured video
+                    </label>
+                  </div>
+                  <div class="field full">
+                    <label for="videoDescriptionInput">Description</label>
+                    <textarea class="field-control" id="videoDescriptionInput" rows="4" placeholder="Write a short description of this video"></textarea>
+                  </div>
+
+                  <div class="field full">
+                    <label for="videoThumbnailInput">Custom thumbnail URL (optional)</label>
+                    <input class="field-control" id="videoThumbnailInput" placeholder="https://example.com/thumbnail.jpg">
+                  </div>
+
+                  <div class="field full">
+                    <div id="videoThumbnailPreview" style="max-width:360px;display:none;">
+                      <img id="videoThumbnailImage" alt="Video thumbnail preview" style="width:100%;border-radius:12px;">
+                    </div>
+                  </div>
+
+                  <div class="field full">
+                    <label style="display:flex;align-items:center;gap:10px;">
+                      <input type="checkbox" id="videoPublishedInput">
+                      Publish this video immediately
+                    </label>
+                    <p class="helper">Unpublished videos are visible to administrators but not to public visitors.</p>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button class="primary-button" id="saveVideoButton" type="submit">Save video</button>
+                  <button class="secondary-button" id="cancelVideoButton" type="button">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Video library</h2>
+                <p id="videoCountLabel">Loading video records…</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="secondary-button" type="button" id="importLegacyVideosButton">Import existing videos</button>
+                  <button class="secondary-button" type="button" id="refreshVideosButton">Refresh</button>
+                </div>
+            </div>
+
+            <div class="panel-body">
+              <div class="toolbar-row">
+                <input id="videoSearchInput" class="search-input" type="search" placeholder="Search videos by title or category">
+                <span id="videoSyncStatus" style="color:#667085;font-size:10px;">Connecting to Firebase</span>
+              </div>
+              <div id="videosTable" class="loading-state">Loading videos…</div>
+            </div>
+          </section>
+        </section>
+
         <footer class="footer">Copyright &copy; 2026 Prophet Samuel Adegboyega &nbsp;|&nbsp; Managed by TRIANGLETECH</footer>
       </main>
     </div>
@@ -354,6 +511,8 @@
     let currentRole = null;
     let posts = [];
     let postsUnsubscribe = null;
+    let videos = [];
+    let videosUnsubscribe = null;
     let toastTimer = null;
 
     const $ = (id) => document.getElementById(id);
@@ -399,6 +558,505 @@
       throw new Error("This account does not have an authorised administrator role.");
     }
 
+
+    // =========================================
+    // VIDEO MANAGEMENT
+    // =========================================
+
+    function extractYouTubeId(input) {
+      const value = String(input || "").trim();
+
+      if (/^[a-zA-Z0-9_-]{11}$/.test(value)) return value;
+
+      try {
+        const url = new URL(value);
+        const host = url.hostname.toLowerCase().replace(/^www\./, "");
+
+        let id = "";
+
+        if (host === "youtu.be") {
+          id = url.pathname.split("/").filter(Boolean)[0] || "";
+        } else if (
+          host === "youtube.com" ||
+          host === "m.youtube.com" ||
+          host === "youtube-nocookie.com"
+        ) {
+          if (url.pathname === "/watch") {
+            id = url.searchParams.get("v") || "";
+          } else {
+            const parts = url.pathname.split("/").filter(Boolean);
+            if (["embed", "shorts", "live"].includes(parts[0])) {
+              id = parts[1] || "";
+            }
+          }
+        }
+
+        return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function getVideoThumbnail(videoId) {
+      return "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
+    }
+
+    function getVideoTimestamp(value) {
+      if (!value) return 0;
+      if (typeof value.toMillis === "function") return value.toMillis();
+      if (value.seconds) return value.seconds * 1000;
+      const parsed = new Date(value).getTime();
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function setVideoFormMessage(message, success = false) {
+      const box = $("videoFormMessage");
+      box.textContent = message || "";
+      box.classList.toggle("success", Boolean(success));
+      box.classList.toggle("error", Boolean(message) && !success);
+    }
+
+    function updateVideoThumbnailPreview() {
+      const videoId = extractYouTubeId($("videoUrlInput").value);
+      const customThumbnail = $("videoThumbnailInput").value.trim();
+      const thumbnail = customThumbnail || (videoId ? getVideoThumbnail(videoId) : "");
+
+      if (!thumbnail) {
+        $("videoThumbnailPreview").style.display = "none";
+        $("videoThumbnailImage").removeAttribute("src");
+        return;
+      }
+
+      $("videoThumbnailImage").src = thumbnail;
+      $("videoThumbnailPreview").style.display = "block";
+    }
+
+    function openVideoEditor(video = null) {
+      $("videoForm").reset();
+      $("editingVideoId").value = video ? video.id : "";
+      $("videoEditorHeading").textContent = video ? "Edit video" : "Add a video";
+      $("videoTitleInput").value = video?.title || "";
+      $("videoUrlInput").value = video?.videoId || "";
+      $("videoCategoryInput").value = video?.category || "";
+      $("videoDurationInput").value = video?.duration || "";
+      $("videoDisplayViewsInput").value = video?.displayViews || "";
+      $("videoDisplayDateInput").value = video?.displayDate || "";
+      $("videoSpeakerInput").value = video?.speaker || "";
+      $("videoFeaturedInput").checked = video?.featured === true;
+      $("videoDescriptionInput").value = video?.description || "";
+      $("videoThumbnailInput").value = video?.thumbnail || "";
+      $("videoPublishedInput").checked = video?.published === true;
+      $("saveVideoButton").textContent = video ? "Save changes" : "Save video";
+      setVideoFormMessage("");
+      $("videoEditorPanel").classList.remove("hidden");
+      updateVideoThumbnailPreview();
+      $("videoEditorPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    function closeVideoEditor() {
+      $("videoEditorPanel").classList.add("hidden");
+      $("videoForm").reset();
+      $("editingVideoId").value = "";
+      $("videoThumbnailPreview").style.display = "none";
+      $("videoThumbnailImage").removeAttribute("src");
+      setVideoFormMessage("");
+    }
+
+    function renderVideosTable() {
+      const query = $("videoSearchInput").value.trim().toLowerCase();
+
+      const filtered = videos.filter(video =>
+        String(video.title || "").toLowerCase().includes(query) ||
+        String(video.category || "").toLowerCase().includes(query) ||
+        String(video.description || "").toLowerCase().includes(query)
+      );
+
+      $("videoCountLabel").textContent =
+        videos.length + (videos.length === 1 ? " video" : " videos");
+
+      if (!filtered.length) {
+        $("videosTable").innerHTML =
+          '<div class="empty-state">' +
+          (videos.length
+            ? "No videos match your search."
+            : "No videos have been added yet. Select Add new video to begin.") +
+          '</div>';
+        return;
+      }
+
+      const rows = filtered.map(video => {
+        const thumbnail = video.thumbnail || getVideoThumbnail(video.videoId || "");
+        const status = video.published === true ? "Published" : "Draft";
+
+        return `
+          <tr>
+            <td><img class="video-table-thumb"
+              src="${escapeHTML(thumbnail)}"
+              alt="Video thumbnail"
+              loading="lazy"></td>
+            <td class="video-title-cell">
+              <strong>${escapeHTML(video.title || "Untitled video")}</strong>
+              <span>${escapeHTML(video.category || "—")}</span>
+            </td>
+            <td>
+              <span class="video-status ${video.published === true ? "published" : "draft"}">
+                ${status}
+              </span>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button class="text-button" type="button"
+                  data-video-edit="${escapeHTML(video.id)}">Edit</button>
+                <button class="text-button" type="button"
+                  data-video-toggle="${escapeHTML(video.id)}">
+                  ${video.published === true ? "Unpublish" : "Publish"}
+                </button>
+                <button class="danger-button" type="button"
+                  data-video-delete="${escapeHTML(video.id)}">Delete</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      $("videosTable").innerHTML =
+        '<div class="table-wrap"><table><thead><tr>' +
+        '<th>Thumbnail</th><th>Video</th><th>Status</th><th>Actions</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }
+
+    function subscribeToVideos() {
+      if (videosUnsubscribe) videosUnsubscribe();
+
+      $("videoSyncStatus").textContent = "Connecting to Firebase…";
+
+      videosUnsubscribe = db.collection("videos").onSnapshot(snapshot => {
+        videos = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        }));
+
+        videos.sort((a, b) =>
+          getVideoTimestamp(b.createdAt || b.updatedAt) -
+          getVideoTimestamp(a.createdAt || a.updatedAt)
+        );
+
+        $("videoSyncStatus").textContent = "Live synchronization active";
+        renderVideosTable();
+      }, error => {
+        console.error("Video synchronization:", error);
+        $("videoSyncStatus").textContent = "Synchronization failed";
+        $("videosTable").innerHTML =
+          '<div class="empty-state">Could not load videos. Check your connection and Firestore permissions.</div>';
+        showToast(
+          error.code === "permission-denied"
+            ? "Your administrator account cannot access the videos collection."
+            : "Could not connect to the video library."
+        );
+      });
+    }
+
+
+    async function importLegacyVideos() {
+      const button = $("importLegacyVideosButton");
+
+      const legacyVideos = [
+        {
+          legacyKey: "spac_legacy_documentary_01",
+          title: "Who is Prophet Samuel Adegboyega of SPAC Church",
+          videoId: "BJlQXzsfq1A",
+          category: "documentary",
+          description: "Official documentary featuring Prophet Samuel Adegboyega of SPAC Church.",
+          duration: "SPAC Worldwide",
+          displayViews: "Documentary",
+          displayDate: "Official",
+          speaker: "Prophet Samuel Adegboyega",
+          thumbnail: "https://img.youtube.com/vi/BJlQXzsfq1A/maxresdefault.jpg",
+          published: true,
+          featured: true
+        },
+        {
+          legacyKey: "spac_legacy_convention_02",
+          title: "Anointing and fresh fire convention",
+          videoId: "qXMHEvXepZM",
+          category: "convention",
+          description: "",
+          duration: "2:34:18",
+          displayViews: "12.5k",
+          displayDate: "June 2025",
+          speaker: "Prophet Samuel Adegboyega",
+          thumbnail: "https://img.youtube.com/vi/qXMHEvXepZM/maxresdefault.jpg",
+          published: true,
+          featured: false
+        },
+        {
+          legacyKey: "spac_legacy_prophecy_03",
+          title: "The prophecy",
+          videoId: "AP09zlov9f0",
+          category: "prophecy",
+          description: "",
+          duration: "1:47:05",
+          displayViews: "8.2k",
+          displayDate: "May 2025",
+          speaker: "Prophet Samuel Adegboyega",
+          thumbnail: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=800&q=80",
+          published: true,
+          featured: false
+        },
+        {
+          legacyKey: "spac_legacy_convention_04",
+          title: "The only thing that provoke God's blessings",
+          videoId: "ZsWstXAwBgE",
+          category: "convention",
+          description: "",
+          duration: "1:55:42",
+          displayViews: "6.8k",
+          displayDate: "April 2025",
+          speaker: "Prophet Samuel Adegboyega",
+          thumbnail: "https://img.youtube.com/vi/ZsWstXAwBgE/maxresdefault.jpg",
+          published: true,
+          featured: false
+        },
+        {
+          legacyKey: "spac_legacy_service_05",
+          title: "Anointing Service",
+          videoId: "y4OyVOLJGAI",
+          category: "service",
+          description: "",
+          duration: "2:12:30",
+          displayViews: "9.1k",
+          displayDate: "March 2025",
+          speaker: "Prophet Samuel Adegboyega",
+          thumbnail: "https://img.youtube.com/vi/y4OyVOLJGAI/maxresdefault.jpg",
+          published: true,
+          featured: false
+        },
+        {
+          legacyKey: "spac_legacy_bible_06",
+          title: "SPAC Bible Championship",
+          videoId: "9bzefYiLSQQ",
+          category: "bible",
+          description: "",
+          duration: "3:05:22",
+          displayViews: "11.3k",
+          displayDate: "February 2025",
+          speaker: "Prophet Samuel Adegboyega",
+          thumbnail: "https://img.youtube.com/vi/9bzefYiLSQQ/maxresdefault.jpg",
+          published: true,
+          featured: false
+        },
+        {
+          legacyKey: "spac_legacy_service_07",
+          title: "Fresh Fire Impartation Service",
+          videoId: "qXMHEvXepZM",
+          category: "service",
+          description: "",
+          duration: "1:38:55",
+          displayViews: "7.4k",
+          displayDate: "January 2025",
+          speaker: "Prophet Samuel Adegboyega",
+          thumbnail: "https://img.youtube.com/vi/qXMHEvXepZM/maxresdefault.jpg",
+          published: true,
+          featured: false
+        }
+      ];
+
+      if (!confirm(
+        "Import the seven original SPAC videos into the Firestore video library? " +
+        "Existing matching records will be skipped and never overwritten."
+      )) return;
+
+      button.disabled = true;
+      button.textContent = "Checking records…";
+
+      try {
+        const snapshot = await db.collection("videos").get();
+
+        const existing = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        }));
+
+        const batch = db.batch();
+        let imported = 0;
+        let skipped = 0;
+
+        legacyVideos.forEach(video => {
+          const alreadyExists = existing.some(item =>
+            item.legacyKey === video.legacyKey ||
+            (
+              item.videoId === video.videoId &&
+              String(item.title || "").trim().toLowerCase() ===
+              video.title.trim().toLowerCase()
+            )
+          );
+
+          if (alreadyExists) {
+            skipped++;
+            return;
+          }
+
+          const ref = db.collection("videos").doc(video.legacyKey);
+
+          batch.set(ref, {
+            ...video,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+          imported++;
+        });
+
+        if (imported > 0) {
+          button.textContent = "Importing…";
+          await batch.commit();
+        }
+
+        showToast(
+          "Import complete: " + imported + " imported, " +
+          skipped + " already existed."
+        );
+
+        button.textContent = "Import existing videos";
+      } catch (error) {
+        console.error("Legacy video import:", error);
+
+        showToast(
+          error.code === "permission-denied"
+            ? "Permission denied. Your administrator cannot import videos."
+            : "Video import failed. Check your connection and try again."
+        );
+
+        button.textContent = "Import existing videos";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function saveVideo(event) {
+      event.preventDefault();
+
+      const title = $("videoTitleInput").value.trim();
+      const videoId = extractYouTubeId($("videoUrlInput").value);
+      const category = $("videoCategoryInput").value;
+      const editingId = $("editingVideoId").value;
+
+      if (!title) {
+        setVideoFormMessage("Enter a video title.");
+        return;
+      }
+
+      if (!videoId) {
+        setVideoFormMessage("Enter a valid YouTube URL or 11-character video ID.");
+        return;
+      }
+
+      if (!category) {
+        setVideoFormMessage("Select a video category.");
+        return;
+      }
+
+      const customThumbnail = $("videoThumbnailInput").value.trim();
+
+      if (customThumbnail) {
+        try {
+          const parsedThumbnail = new URL(customThumbnail);
+          if (!["https:", "http:"].includes(parsedThumbnail.protocol)) {
+            throw new Error("Invalid protocol");
+          }
+        } catch (_) {
+          setVideoFormMessage("Enter a valid thumbnail URL.");
+          return;
+        }
+      }
+
+      const payload = {
+        title,
+        videoId,
+        category,
+        description: $("videoDescriptionInput").value.trim(),
+        duration: $("videoDurationInput").value.trim(),
+        displayViews: $("videoDisplayViewsInput").value.trim(),
+        displayDate: $("videoDisplayDateInput").value.trim(),
+        speaker: $("videoSpeakerInput").value.trim(),
+        featured: $("videoFeaturedInput").checked,
+        thumbnail: customThumbnail || getVideoThumbnail(videoId),
+        published: $("videoPublishedInput").checked,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      const button = $("saveVideoButton");
+      button.disabled = true;
+      button.textContent = "Saving…";
+      setVideoFormMessage("");
+
+      try {
+        if (editingId) {
+          await db.collection("videos").doc(editingId).update(payload);
+          showToast("Video updated successfully.");
+        } else {
+          payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+          await db.collection("videos").add(payload);
+          showToast("Video added successfully.");
+        }
+
+        closeVideoEditor();
+      } catch (error) {
+        console.error("Save video:", error);
+        setVideoFormMessage(
+          error.code === "permission-denied"
+            ? "Permission denied. Your account cannot save videos."
+            : "Could not save this video. Please try again."
+        );
+      } finally {
+        button.disabled = false;
+        button.textContent = editingId ? "Save changes" : "Save video";
+      }
+    }
+
+    async function toggleVideoPublication(videoId) {
+      const video = videos.find(item => item.id === videoId);
+      if (!video) return;
+
+      const nextStatus = video.published !== true;
+
+      const action = nextStatus ? "publish" : "unpublish";
+
+      if (!confirm(
+        'Are you sure you want to ' + action + ' "' +
+        (video.title || "this video") + '"?'
+      )) return;
+
+      try {
+        await db.collection("videos").doc(videoId).update({
+          published: nextStatus,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        showToast(nextStatus ? "Video published." : "Video unpublished.");
+      } catch (error) {
+        console.error("Video publication:", error);
+        showToast("Could not change the video's publication status.");
+      }
+    }
+
+    async function deleteVideo(videoId) {
+      const video = videos.find(item => item.id === videoId);
+      if (!video) return;
+
+      if (!confirm(
+        'Delete "' + (video.title || "this video") +
+        '" permanently? This cannot be undone.'
+      )) return;
+
+      try {
+        await db.collection("videos").doc(videoId).delete();
+        showToast("Video deleted.");
+      } catch (error) {
+        console.error("Delete video:", error);
+        showToast("Could not delete this video.");
+      }
+    }
+
     function showDashboard(user, role) {
       currentAdmin = user;
       currentRole = role;
@@ -408,6 +1066,7 @@
       $("checking").classList.add("hidden");
       $("dashboardApp").classList.remove("hidden");
       subscribeToPosts();
+      subscribeToVideos();
     }
 
     function escapeHTML(value) {
@@ -472,8 +1131,10 @@
     function switchView(view) {
       $("overviewView").classList.toggle("hidden", view !== "overview");
       $("blogView").classList.toggle("hidden", view !== "blog");
+      $("videosView").classList.toggle("hidden", view !== "videos");
       document.querySelectorAll(".nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === view));
       if (view === "blog") renderPostsTable();
+      if (view === "videos") renderVideosTable();
       window.scrollTo({ top:0, behavior:"smooth" });
     }
 
@@ -622,6 +1283,7 @@
     async function signOutAdmin() {
       if (!confirm("Sign out of the administrator dashboard?")) return;
       if (postsUnsubscribe) postsUnsubscribe();
+      if (videosUnsubscribe) videosUnsubscribe();
       await auth.signOut();
       window.location.replace("admin/index.html");
     }
@@ -661,6 +1323,42 @@
         const value = button.dataset.value || null;
         document.execCommand(command, false, value);
       });
+    });
+
+
+    // Video Management event handlers
+    $("importLegacyVideosButton").addEventListener("click", importLegacyVideos);
+    $("newVideoButton").addEventListener("click", () => openVideoEditor());
+    $("closeVideoEditor").addEventListener("click", closeVideoEditor);
+    $("cancelVideoButton").addEventListener("click", closeVideoEditor);
+    $("videoForm").addEventListener("submit", saveVideo);
+
+    $("videoUrlInput").addEventListener("input", updateVideoThumbnailPreview);
+    $("videoThumbnailInput").addEventListener("input", updateVideoThumbnailPreview);
+    $("videoSearchInput").addEventListener("input", renderVideosTable);
+
+    $("refreshVideosButton").addEventListener("click", () => {
+      if (videosUnsubscribe) videosUnsubscribe();
+      subscribeToVideos();
+    });
+
+    $("videosTable").addEventListener("click", event => {
+      const editButton = event.target.closest("[data-video-edit]");
+      const toggleButton = event.target.closest("[data-video-toggle]");
+      const deleteButton = event.target.closest("[data-video-delete]");
+
+      if (editButton) {
+        const video = videos.find(item => item.id === editButton.dataset.videoEdit);
+        if (video) openVideoEditor(video);
+      }
+
+      if (toggleButton) {
+        toggleVideoPublication(toggleButton.dataset.videoToggle);
+      }
+
+      if (deleteButton) {
+        deleteVideo(deleteButton.dataset.videoDelete);
+      }
     });
 
     auth.onAuthStateChanged(async (user) => {
