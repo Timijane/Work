@@ -28,7 +28,7 @@ footer{background:#080f22;color:#d9deea;padding:40px 5% 22px}.foot{max-width:120
 </head>
 <body>
 <header><div class="head">
-<a class="brand" href="index.html"><img alt="SPAC Worldwide logo" src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0013_oun8xd.jpg"/><span>SPAC WORLDWIDE</span></a>
+<a class="brand" href="index.html"><img alt="SPAC Worldwide logo" src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0013_oun8xd.jpg"/ data-media-slot="site-logo"><span>SPAC WORLDWIDE</span></a>
 <button aria-expanded="false" aria-label="Toggle navigation" class="toggle" id="toggle">☰</button>
 <nav id="nav"><a data-i18n="0" href="about.html">About</a><a data-i18n="1" href="view.html">Sermons</a><a aria-current="page" class="active" data-i18n="2" href="FFF.html">Scholarship</a><a data-i18n="3" href="blog.html">Blog</a><a data-i18n="4" href="contact.html">Contact</a></nav>
 <div class="tools"><select aria-label="Choose language" id="language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="yo">Yorùbá</option><option value="ha">Hausa</option><option value="ig">Igbo</option></select></div>
@@ -106,4 +106,7 @@ spacLanguage.value=savedSpacLanguage;
 if(savedSpacLanguage!=='en') setSpacLanguage(savedSpacLanguage);
 
 </script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="media-library.js"></script>
 </body></html>

@@ -121,6 +121,32 @@
     .toast { position:fixed; right:20px; bottom:20px; z-index:100; max-width:min(380px,calc(100vw - 40px)); padding:13px 16px; background:var(--navy); color:#fff; font-size:11px; line-height:1.5; box-shadow:0 8px 25px rgba(16,24,40,.16); }
     .footer { padding:20px; color:#8791a2; text-align:center; font-size:10px; line-height:1.7; }
 
+
+    .media-intro { margin-bottom:18px; }
+    .media-intro strong { color:var(--navy); font-size:12px; }
+    .media-intro p { max-width:850px; margin:7px 0 0; color:var(--muted); font-size:11px; line-height:1.7; }
+    .media-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:18px 0; }
+    .media-filter-label { color:#475467; font-size:10px; font-weight:700; }
+    .media-page-filter { width:170px; }
+    .media-status { margin-left:auto; color:#667085; font-size:10px; }
+    .media-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .media-card { min-width:0; padding:16px; border:1px solid var(--line); background:#fff; }
+    .media-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+    .media-card-head strong { display:block; color:#172033; font-size:12px; line-height:1.45; }
+    .media-card-head span { display:block; margin-top:4px; color:#8791a2; font-size:9px; text-transform:uppercase; letter-spacing:.08em; }
+    .media-preview-wrap { height:155px; display:grid; place-items:center; overflow:hidden; margin-bottom:13px; border:1px solid #e7ebef; background:#f5f7f9; color:#8791a2; font-size:10px; }
+    .media-preview-wrap img { width:100%; height:100%; object-fit:cover; }
+    .media-card .field { margin-bottom:12px; }
+    .media-card .field label { font-size:9px; }
+    .media-card .field-control { min-height:38px; font-size:11px; }
+    .media-card-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:12px; border-top:1px solid #edf0f3; }
+    .media-card-actions .primary-button,.media-card-actions .secondary-button { min-height:36px; font-size:10px; }
+    .media-publish { display:flex; align-items:center; gap:7px; margin-right:auto; color:#475467; font-size:10px; font-weight:600; }
+    .media-publish input { accent-color:var(--blue); }
+    .media-upload-input { display:none; }
+    .media-slot-note { margin:0 0 10px; color:#8791a2; font-size:9px; line-height:1.5; }
+    @media(max-width:900px) { .media-grid { grid-template-columns:1fr; } }
+    @media(max-width:620px) { .media-toolbar { align-items:stretch; } .media-page-filter,.media-toolbar .search-input { width:100%; } .media-status { width:100%; margin-left:0; } .media-preview-wrap { height:185px; } }
     @media(max-width:900px) {
       .app-shell { grid-template-columns:1fr; }
       .sidebar { padding:10px 14px; border-right:0; border-bottom:1px solid var(--line); }
@@ -217,6 +243,7 @@
           <button class="nav-button active" type="button" data-view="overview"><span class="nav-mark"></span>Overview</button>
           <button class="nav-button" type="button" data-view="blog"><span class="nav-mark"></span>Blog Management</button>
           <button class="nav-button" type="button" data-view="videos"><span class="nav-mark"></span>Video Management</button>
+          <button class="nav-button" type="button" data-view="media"><span class="nav-mark"></span>Media Library</button>
         </nav>
         <div class="sidebar-note">Administrator access is verified through Firebase Authentication and the administrator profile assigned to your account.</div>
       </aside>
@@ -482,6 +509,37 @@
           </section>
         </section>
 
+
+        <section id="mediaView" class="view hidden">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Administration / Website assets</p>
+              <h1>Media Library</h1>
+              <p class="page-subtitle">Manage the images assigned to individual sections across the SPAC Worldwide website.</p>
+            </div>
+            <button class="secondary-button" type="button" id="refreshMediaButton">Refresh library</button>
+          </div>
+          <section class="panel media-intro">
+            <div class="panel-body">
+              <strong>One image position at a time.</strong>
+              <p>Choose a page to see its registered image positions. Upload a replacement or paste an image URL, preview it, add a caption, set its display order and publish or deactivate it. Deactivating a replacement restores the original page image.</p>
+            </div>
+          </section>
+          <div class="media-toolbar">
+            <label class="media-filter-label" for="mediaPageFilter">Page</label>
+            <select id="mediaPageFilter" class="search-input media-page-filter">
+              <option value="all">All pages</option>
+              <option value="homepage">Homepage</option>
+              <option value="about">About</option>
+              <option value="scholarship">Scholarship</option>
+              <option value="contact">Contact</option>
+              <option value="global">Global</option>
+            </select>
+            <input id="mediaSearchInput" class="search-input" type="search" placeholder="Search image positions">
+            <span id="mediaStatus" class="media-status">Loading media positions…</span>
+          </div>
+          <div id="mediaCards" class="media-grid"><div class="loading-state">Loading Media Library…</div></div>
+        </section>
         <footer class="footer">Copyright &copy; 2026 Prophet Samuel Adegboyega &nbsp;|&nbsp; Managed by TRIANGLETECH</footer>
       </main>
     </div>
@@ -514,6 +572,38 @@
     let videos = [];
     let videosUnsubscribe = null;
     let toastTimer = null;
+
+    let mediaDocuments = {};
+    const MEDIA_SLOTS = [
+      {id:"site-logo",page:"global",section:"Brand identity",label:"SPAC Worldwide logo",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0013_oun8xd.jpg",order:1},
+      {id:"homepage-hero-1",page:"homepage",section:"Hero carousel",label:"Hero slide 1",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781708130/1781707643034_vayraz.jpg",order:1},
+      {id:"homepage-hero-2",page:"homepage",section:"Hero carousel",label:"Hero slide 2",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0009_uekhmr.jpg",order:2},
+      {id:"homepage-hero-3",page:"homepage",section:"Hero carousel",label:"Hero slide 3",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707363/IMG-20260617-WA0003_ttzeao.jpg",order:3},
+      {id:"homepage-hero-4",page:"homepage",section:"Hero carousel",label:"Hero slide 4",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0016_j1t2fj.jpg",order:4},
+      {id:"homepage-hero-5",page:"homepage",section:"Hero carousel",label:"Hero slide 5",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0015_jxqzsl.jpg",order:5},
+      {id:"homepage-prophet-feature",page:"homepage",section:"Ministry introduction",label:"Prophet Samuel feature image",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707363/IMG-20260617-WA0007_p9oyh1.jpg",order:1},
+      {id:"homepage-prophecy-card",page:"homepage",section:"Featured content",label:"Prophecy feature image",defaultUrl:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=800&q=80",order:1},
+      {id:"homepage-students",page:"homepage",section:"Community section",label:"Students photograph",defaultUrl:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",order:1},
+      {id:"homepage-mentorship",page:"homepage",section:"Community section",label:"Mentorship photograph",defaultUrl:"https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80",order:2},
+      {id:"homepage-ministry-1",page:"homepage",section:"Ministry gallery",label:"Ministry gallery image 1",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707363/IMG-20260617-WA0003_ttzeao.jpg",order:1},
+      {id:"homepage-ministry-2",page:"homepage",section:"Ministry gallery",label:"Ministry gallery image 2",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707363/IMG-20260617-WA0005_1_hinymc.jpg",order:2},
+      {id:"homepage-ministry-3",page:"homepage",section:"Ministry gallery",label:"Ministry gallery image 3",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707363/IMG-20260617-WA0004_goinfa.jpg",order:3},
+      {id:"homepage-gallery-1",page:"homepage",section:"Image gallery",label:"Gallery image 1",defaultUrl:"https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=600&q=80",order:1},
+      {id:"homepage-gallery-2",page:"homepage",section:"Image gallery",label:"Gallery image 2",defaultUrl:"https://images.unsplash.com/photo-1493612276216-ee3925520721?auto=format&fit=crop&w=600&q=80",order:2},
+      {id:"homepage-gallery-3",page:"homepage",section:"Image gallery",label:"Gallery image 3",defaultUrl:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80",order:3},
+      {id:"homepage-gallery-4",page:"homepage",section:"Image gallery",label:"Gallery image 4",defaultUrl:"https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=600&q=80",order:4},
+      {id:"homepage-closing-background",page:"homepage",section:"Closing feature",label:"Homepage closing section background",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781708130/1781707643034_vayraz.jpg",order:1},
+      {id:"about-hero",page:"about",section:"About hero",label:"About page hero portrait",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0011_kqlvz4.jpg",order:1},
+      {id:"about-prophet",page:"about",section:"Leadership profile",label:"Prophet Samuel profile image",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781708130/1781707580342_hpqxa7.jpg",order:1},
+      {id:"about-couple",page:"about",section:"Family profile",label:"Prophet and Mrs. Adegboyega",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0016_j1t2fj.jpg",order:1},
+      {id:"about-ministry",page:"about",section:"Ministry story",label:"Ministry photograph",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781708130/1781707611767_guz6o4.jpg",order:1},
+      {id:"contact-hero",page:"contact",section:"Contact hero",label:"Contact page hero image",defaultUrl:"https://res.cloudinary.com/dmbjrohtn/image/upload/v1781708130/1781707643034_vayraz.jpg",order:1},
+      {id:"scholarship-hero",page:"scholarship",section:"Lead feature",label:"Lead scholarship photograph",defaultUrl:"",order:1},
+      {id:"scholarship-vision",page:"scholarship",section:"The vision",label:"Vision and community photograph",defaultUrl:"",order:1},
+      {id:"scholarship-support",page:"scholarship",section:"Scholarship support",label:"Scholarship support photograph",defaultUrl:"",order:1},
+      {id:"scholarship-students",page:"scholarship",section:"Beneficiaries",label:"Students and institutions photograph",defaultUrl:"",order:1},
+      {id:"scholarship-impact",page:"scholarship",section:"Community impact",label:"Community impact photograph",defaultUrl:"",order:1}
+    ];
 
     const $ = (id) => document.getElementById(id);
 
@@ -1132,9 +1222,11 @@
       $("overviewView").classList.toggle("hidden", view !== "overview");
       $("blogView").classList.toggle("hidden", view !== "blog");
       $("videosView").classList.toggle("hidden", view !== "videos");
+      $("mediaView").classList.toggle("hidden", view !== "media");
       document.querySelectorAll(".nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === view));
       if (view === "blog") renderPostsTable();
       if (view === "videos") renderVideosTable();
+      if (view === "media") loadMediaLibrary();
       window.scrollTo({ top:0, behavior:"smooth" });
     }
 
@@ -1279,6 +1371,142 @@
         showToast(error.code === "permission-denied" ? "Your account is not permitted to delete posts." : "Could not delete this post.");
       }
     }
+
+
+    // =========================================
+    // MEDIA LIBRARY
+    // =========================================
+    function mediaEscape(value) { return escapeHTML(value == null ? "" : value); }
+
+    async function loadMediaLibrary() {
+      $("mediaCards").innerHTML = '<div class="loading-state">Loading Media Library…</div>';
+      $("mediaStatus").textContent = "Reading image positions from Firestore";
+      try {
+        const snapshot = await db.collection("mediaLibrary").get();
+        mediaDocuments = {};
+        snapshot.forEach(doc => { mediaDocuments[doc.id] = doc.data(); });
+        renderMediaCards();
+        $("mediaStatus").textContent = MEDIA_SLOTS.length + " registered image positions · " + snapshot.size + " saved replacements";
+      } catch (error) {
+        console.error("Load Media Library:", error);
+        $("mediaCards").innerHTML = '<div class="empty-state">The Media Library could not be loaded. Check the published Firestore mediaLibrary rule and try Refresh.</div>';
+        $("mediaStatus").textContent = "Could not load media";
+      }
+    }
+
+    function renderMediaCards() {
+      const page = $("mediaPageFilter").value;
+      const query = $("mediaSearchInput").value.trim().toLowerCase();
+      const slots = MEDIA_SLOTS.filter(slot => (page === "all" || slot.page === page) &&
+        (slot.label + " " + slot.section + " " + slot.page).toLowerCase().includes(query));
+      if (!slots.length) {
+        $("mediaCards").innerHTML = '<div class="empty-state">No image positions match this filter.</div>';
+        return;
+      }
+      $("mediaCards").innerHTML = slots.map(slot => {
+        const saved = mediaDocuments[slot.id] || {};
+        const url = saved.imageUrl || slot.defaultUrl || "";
+        const active = saved.active === true;
+        const preview = url ? '<img src="' + mediaEscape(url) + '" alt="' + mediaEscape(saved.caption || slot.label) + '" loading="lazy" onerror="this.remove()">' : 'No image assigned yet';
+        return '<article class="media-card" data-media-card="' + mediaEscape(slot.id) + '">' +
+          '<div class="media-card-head"><div><strong>' + mediaEscape(slot.label) + '</strong><span>' + mediaEscape(slot.page) + ' / ' + mediaEscape(slot.section) + '</span></div></div>' +
+          '<div class="media-preview-wrap" id="mediaPreview-' + mediaEscape(slot.id) + '">' + preview + '</div>' +
+          '<p class="media-slot-note">Position ID: ' + mediaEscape(slot.id) + '</p>' +
+          '<div class="field"><label>Image URL</label><input class="field-control" type="url" id="mediaUrl-' + mediaEscape(slot.id) + '" value="' + mediaEscape(saved.imageUrl || "") + '" placeholder="Upload an image or paste its URL"></div>' +
+          '<div class="image-row" style="margin-bottom:12px"><button class="upload-button" type="button" data-media-upload="' + mediaEscape(slot.id) + '">Upload image</button><input class="media-upload-input" type="file" accept="image/*" data-media-file="' + mediaEscape(slot.id) + '"></div>' +
+          '<div class="form-grid"><div class="field"><label>Caption / alt text</label><input class="field-control" id="mediaCaption-' + mediaEscape(slot.id) + '" value="' + mediaEscape(saved.caption || "") + '" placeholder="Describe this image"></div>' +
+          '<div class="field"><label>Display order</label><input class="field-control" id="mediaOrder-' + mediaEscape(slot.id) + '" type="number" min="1" step="1" value="' + mediaEscape(saved.order || slot.order || 1) + '"></div></div>' +
+          '<div class="media-card-actions"><label class="media-publish"><input type="checkbox" id="mediaActive-' + mediaEscape(slot.id) + '" ' + (active ? 'checked' : '') + '> Publish replacement</label>' +
+          '<button class="primary-button" type="button" data-media-save="' + mediaEscape(slot.id) + '">Save image</button></div></article>';
+      }).join("");
+    }
+
+    async function uploadMediaImage(slotId, file) {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) { showToast("Choose a valid image file."); return; }
+      if (file.size > 10 * 1024 * 1024) { showToast("The image must be 10MB or smaller."); return; }
+      const card = document.querySelector('[data-media-card="' + CSS.escape(slotId) + '"]');
+      const button = card?.querySelector('[data-media-upload]');
+      if (button) { button.disabled = true; button.textContent = "Uploading…"; }
+      try {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("upload_preset", CLOUDINARY_PRESET);
+        formData.append("folder", "spac/media-library");
+        const response = await fetch("https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD + "/image/upload", {method:"POST",body:formData});
+        const result = await response.json();
+        if (!response.ok || !result.secure_url) throw new Error(result.error?.message || "Image upload failed.");
+        $("mediaUrl-" + slotId).value = result.secure_url;
+        const preview = $("mediaPreview-" + slotId);
+        preview.innerHTML = "";
+        const image = document.createElement("img"); image.src = result.secure_url; image.alt = "Media preview"; preview.appendChild(image);
+        showToast("Image uploaded. Save this position to publish it.");
+      } catch (error) {
+        console.error("Media upload:", error);
+        showToast(error.message || "Image upload failed.");
+      } finally {
+        if (button) { button.disabled = false; button.textContent = "Upload image"; }
+        const input = card?.querySelector('[data-media-file]'); if (input) input.value = "";
+      }
+    }
+
+    async function saveMediaSlot(slotId) {
+      if (!currentAdmin || !currentRole) return;
+      const slot = MEDIA_SLOTS.find(item => item.id === slotId);
+      if (!slot) return;
+      const imageUrl = $("mediaUrl-" + slotId).value.trim();
+      const caption = $("mediaCaption-" + slotId).value.trim();
+      const order = Math.max(1, Number.parseInt($("mediaOrder-" + slotId).value, 10) || slot.order || 1);
+      const active = $("mediaActive-" + slotId).checked;
+      if (active && !imageUrl) { showToast("Add or upload an image before publishing this replacement."); return; }
+      const button = document.querySelector('[data-media-save="' + CSS.escape(slotId) + '"]');
+      if (button) { button.disabled = true; button.textContent = "Saving…"; }
+      try {
+        const data = {
+          slotId, page:slot.page, section:slot.section, label:slot.label,
+          imageUrl, defaultUrl:slot.defaultUrl || "", caption, order, active,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+          updatedBy:currentAdmin.uid
+        };
+        await db.collection("mediaLibrary").doc(slotId).set(data, {merge:true});
+        mediaDocuments[slotId] = {...mediaDocuments[slotId], ...data};
+        showToast(active ? "Media position saved and published." : "Replacement deactivated. Original page image will show.");
+        renderMediaCards();
+        $("mediaStatus").textContent = MEDIA_SLOTS.length + " registered image positions · changes saved";
+      } catch (error) {
+        console.error("Save media position:", error);
+        showToast("Could not save this image. Check Firestore permissions and try again.");
+      } finally {
+        if (button) { button.disabled = false; button.textContent = "Save image"; }
+      }
+    }
+
+    $("mediaCards").addEventListener("click", event => {
+      const uploadButton = event.target.closest("[data-media-upload]");
+      const saveButton = event.target.closest("[data-media-save]");
+      if (uploadButton) {
+        const card = uploadButton.closest("[data-media-card]");
+        card?.querySelector("[data-media-file]")?.click();
+      }
+      if (saveButton) saveMediaSlot(saveButton.dataset.mediaSave);
+    });
+    $("mediaCards").addEventListener("change", event => {
+      const input = event.target.closest("[data-media-file]");
+      if (input) uploadMediaImage(input.dataset.mediaFile, input.files[0]);
+    });
+    $("mediaCards").addEventListener("input", event => {
+      const input = event.target.closest("input[id^='mediaUrl-']");
+      if (!input) return;
+      const slotId = input.id.slice("mediaUrl-".length);
+      const preview = $("mediaPreview-" + slotId);
+      preview.innerHTML = "";
+      if (input.value.trim()) {
+        const image = document.createElement("img"); image.src = input.value.trim(); image.alt = "Media preview"; preview.appendChild(image);
+      } else preview.textContent = "No image assigned yet";
+    });
+    $("mediaPageFilter").addEventListener("change", renderMediaCards);
+    $("mediaSearchInput").addEventListener("input", renderMediaCards);
+    $("refreshMediaButton").addEventListener("click", loadMediaLibrary);
 
     async function signOutAdmin() {
       if (!confirm("Sign out of the administrator dashboard?")) return;
