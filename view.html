@@ -417,6 +417,8 @@
         </div>
     </footer>
 
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loader').classList.add('hidden'); }, 1500); });
@@ -460,27 +462,338 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+
+        let activeVideoCategory = "all";
+
+        function applyVideoFilter() {
+            const cards = document.querySelectorAll('#videoGrid .video-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const matches = activeVideoCategory === 'all' ||
+                    card.getAttribute('data-category') === activeVideoCategory;
+
+                card.style.display = matches ? '' : 'none';
+
+                if (matches) visibleCount++;
+            });
+
+            document.getElementById('videoCount').textContent =
+                visibleCount + (visibleCount === 1 ? ' message' : ' messages');
+        }
+
         function filterVideos(category, btn) {
+            activeVideoCategory = category;
+
             document.querySelectorAll('.category-tab').forEach(tab => {
-                tab.classList.remove('active', 'bg-[#007fc6]', 'text-white', 'border-[#007fc6]');
+                tab.classList.remove(
+                    'active', 'bg-[#007fc6]', 'text-white', 'border-[#007fc6]'
+                );
                 tab.classList.add('border-gray-300', 'text-gray-600');
             });
-            btn.classList.add('active', 'bg-[#007fc6]', 'text-white', 'border-[#007fc6]');
-            btn.classList.remove('border-gray-300', 'text-gray-600');
-            
-            const cards = document.querySelectorAll('#videoGrid > div');
-            let visibleCount = 0;
-            
-            cards.forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.style.display = '';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
+
+            if (btn) {
+                btn.classList.add(
+                    'active', 'bg-[#007fc6]', 'text-white', 'border-[#007fc6]'
+                );
+                btn.classList.remove('border-gray-300', 'text-gray-600');
+            }
+
+            applyVideoFilter();
+        }
+
+        function createVideoCard(video, index) {
+            const card = document.createElement('div');
+
+            const title = String(video.title || 'Untitled video');
+            const category = String(video.category || '').toLowerCase();
+            const duration = String(video.duration || '');
+            const speaker = String(video.speaker || '');
+            const displayViews = String(video.displayViews || '');
+            const displayDate = String(video.displayDate || '');
+            const videoId = String(video.videoId || '');
+
+            const categoryNames = {
+                documentary: 'Documentary',
+                convention: 'Convention',
+                prophecy: 'Prophecy',
+                service: 'Service',
+                bible: 'Bible'
+            };
+
+            const categoryColors = {
+                documentary: 'bg-[#C8963E]',
+                convention: 'bg-[#007fc6]',
+                prophecy: 'bg-[#C8963E]',
+                service: 'bg-[#004e7c]',
+                bible: 'bg-[#C8963E]'
+            };
+
+            const categoryName = categoryNames[category] || 'Message';
+
+            card.className =
+                'cursor-pointer group video-card shadow-lg hover:shadow-2xl transition-smooth bg-white rounded-sm';
+
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', String((index % 3) * 100));
+            card.setAttribute('data-category', category);
+
+            const media = document.createElement('div');
+            media.className = 'relative aspect-video overflow-hidden bg-[#0b132b]';
+
+            const image = document.createElement('img');
+            const defaultThumbnail =
+                'https://img.youtube.com/vi/' + encodeURIComponent(videoId) + '/maxresdefault.jpg';
+
+            let thumbnail = defaultThumbnail;
+
+            if (video.thumbnail) {
+                try {
+                    const parsed = new URL(String(video.thumbnail));
+                    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                        thumbnail = parsed.href;
+                    }
+                } catch (_) {}
+            }
+
+            image.src = thumbnail;
+            image.alt = title;
+            image.className = 'w-full h-full object-cover';
+
+            image.onerror = function () {
+                if (this.dataset.fallbackUsed !== 'true') {
+                    this.dataset.fallbackUsed = 'true';
+                    this.src = defaultThumbnail;
                 }
+            };
+
+            media.appendChild(image);
+
+            const overlay = document.createElement('div');
+            overlay.className = 'play-overlay';
+
+            const playButton = document.createElement('div');
+            playButton.className = 'play-btn';
+            playButton.textContent = '▶';
+
+            overlay.appendChild(playButton);
+            media.appendChild(overlay);
+
+            const categoryBadge = document.createElement('div');
+            categoryBadge.className =
+                'absolute top-3 right-3 ' +
+                (categoryColors[category] || 'bg-[#007fc6]') +
+                ' text-white text-[8px] md:text-[9px] font-bold px-2.5 py-1 rounded-sm uppercase tracking-wider';
+
+            categoryBadge.textContent = categoryName;
+            media.appendChild(categoryBadge);
+
+            if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(duration)) {
+                const durationBadge = document.createElement('div');
+                durationBadge.className =
+                    'absolute bottom-3 right-3 bg-black/80 text-white text-[8px] md:text-[9px] font-bold px-2 py-0.5 rounded-sm';
+
+                durationBadge.textContent = duration;
+                media.appendChild(durationBadge);
+            }
+
+            if (video.featured === true) {
+                const featuredBadge = document.createElement('div');
+                featuredBadge.className =
+                    'absolute bottom-3 left-3 bg-black/80 text-white text-[8px] md:text-[9px] font-bold px-2 py-0.5 rounded-sm';
+
+                featuredBadge.textContent = 'Featured';
+                media.appendChild(featuredBadge);
+            }
+
+            const content = document.createElement('div');
+            content.className = 'p-4';
+
+            const heading = document.createElement('h4');
+            heading.className =
+                'font-bold text-gray-900 group-hover:text-[#007fc6] transition-smooth text-sm';
+            heading.textContent = title;
+
+            content.appendChild(heading);
+
+            if (speaker) {
+                const speakerText = document.createElement('p');
+                speakerText.className =
+                    'text-[9px] md:text-[10px] text-gray-500 uppercase tracking-widest mt-1';
+                speakerText.textContent = speaker;
+                content.appendChild(speakerText);
+            }
+
+            const metadata = document.createElement('div');
+            metadata.className =
+                'flex items-center gap-3 mt-3 text-[9px] md:text-[10px] text-gray-400';
+
+            if (displayViews) {
+                const views = document.createElement('span');
+                views.textContent =
+                    (category === 'documentary' ? '🎬 ' : '👁 ') + displayViews;
+                metadata.appendChild(views);
+            }
+
+            if (displayDate) {
+                const date = document.createElement('span');
+                date.textContent = '📅 ' + displayDate;
+                metadata.appendChild(date);
+            }
+
+            content.appendChild(metadata);
+            card.appendChild(media);
+            card.appendChild(content);
+
+            card.addEventListener('click', () => {
+                playVideo(
+                    videoId,
+                    title,
+                    displayViews,
+                    duration,
+                    displayDate
+                );
             });
-            
-            document.getElementById('videoCount').textContent = visibleCount + ' messages';
+
+            return card;
+        }
+
+        function updateFeaturedVideo(video) {
+            if (!video) return;
+
+            const player = document.getElementById('mainPlayer');
+            const title = document.getElementById('videoTitle');
+            const views = document.getElementById('videoViews');
+            const duration = document.getElementById('videoDuration');
+            const date = document.getElementById('videoDate');
+
+            player.src =
+                'https://www.youtube-nocookie.com/embed/' +
+                encodeURIComponent(video.videoId) +
+                '?rel=0&modestbranding=1';
+
+            title.textContent = video.title || 'SPAC Worldwide';
+
+            views.textContent = '👁 ' + (video.displayViews || '');
+            duration.textContent = '⏱ ' + (video.duration || '');
+            date.textContent = '📅 ' + (video.displayDate || '');
+        }
+
+        function renderPublicVideos(records) {
+            const grid = document.getElementById('videoGrid');
+            const fragment = document.createDocumentFragment();
+
+            records.sort((a, b) => {
+                if (a.featured === true && b.featured !== true) return -1;
+                if (b.featured === true && a.featured !== true) return 1;
+
+                const aLegacy = String(a.legacyKey || '');
+                const bLegacy = String(b.legacyKey || '');
+
+                if (aLegacy && bLegacy) {
+                    return aLegacy.localeCompare(bLegacy);
+                }
+
+                if (aLegacy) return -1;
+                if (bLegacy) return 1;
+
+                const aDate = a.createdAt?.toMillis?.() || 0;
+                const bDate = b.createdAt?.toMillis?.() || 0;
+
+                return bDate - aDate;
+            });
+
+            records.forEach((video, index) => {
+                if (!video.videoId) return;
+                fragment.appendChild(createVideoCard(video, index));
+            });
+
+            grid.replaceChildren(fragment);
+
+            const validRecords = records.filter(video => video.videoId);
+
+            if (validRecords.length === 0) {
+                const empty = document.createElement('p');
+                empty.className = 'col-span-full text-center text-gray-500 py-12';
+                empty.textContent = 'No published videos are available right now.';
+                grid.appendChild(empty);
+
+                document.getElementById('videoCount').textContent = '0 messages';
+
+                const player = document.getElementById('mainPlayer');
+                player.src = 'about:blank';
+
+                document.getElementById('videoTitle').textContent =
+                    'No published videos available';
+
+                document.getElementById('videoViews').textContent = '';
+                document.getElementById('videoDuration').textContent = '';
+                document.getElementById('videoDate').textContent = '';
+
+                return;
+            }
+
+            const featured = validRecords.find(video => video.featured === true)
+                || validRecords[0];
+
+            updateFeaturedVideo(featured);
+            applyVideoFilter();
+
+            if (window.AOS && typeof AOS.refresh === 'function') {
+                AOS.refresh();
+            }
+        }
+
+        function startPublicVideoSync() {
+            try {
+                if (!window.firebase) {
+                    console.warn('Firebase SDK unavailable. Keeping existing video cards.');
+                    return;
+                }
+
+                const firebaseConfig = {
+                    apiKey: "AIzaSyCo6bD1yB9SHG4Iem-MhniQ4YyOEQv-_YA",
+                    authDomain: "spacchat-e35b8.firebaseapp.com",
+                    databaseURL: "https://spacchat-e35b8-default-rtdb.firebaseio.com",
+                    projectId: "spacchat-e35b8",
+                    storageBucket: "spacchat-e35b.firebasestorage.app",
+                    messagingSenderId: "407081887262",
+                    appId: "1:407081887262:web:62879d6d38f6482982700f",
+                    measurementId: "G-T7KFRFZH7H"
+                };
+
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+
+                const publicVideosDb = firebase.firestore();
+
+                publicVideosDb.collection('videos')
+                    .where('published', '==', true)
+                    .onSnapshot(snapshot => {
+                        const records = [];
+
+                        snapshot.forEach(doc => {
+                            records.push({
+                                id: doc.id,
+                                ...doc.data()
+                            });
+                        });
+
+                        renderPublicVideos(records);
+                    }, error => {
+                        console.warn(
+                            'Public video sync failed. Existing video cards remain visible.',
+                            error
+                        );
+                    });
+
+            } catch (error) {
+                console.warn(
+                    'Could not initialize public video sync. Existing video cards remain visible.',
+                    error
+                );
+            }
         }
 
         const translations = {
@@ -508,6 +821,7 @@
                 if (t[key]) el.textContent = t[key];
             });
         }
+        startPublicVideoSync();
     </script>
 </body>
 </html>
