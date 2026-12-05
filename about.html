@@ -102,6 +102,40 @@
         .drop-cap::first-letter { font-size: 4rem; font-weight: bold; float: left; margin-right: 0.75rem; color: #007fc6; line-height: 0.8; padding-top: 0.5rem; }
         .divider { height: 2px; background: #0b132b; width: 100%; margin: 1.5rem 0; }
         .quote-style { border-left: 4px solid #007fc6; padding-left: 1.5rem; font-style: italic; font-size: 1.25rem; color: #374151; }
+
+        /* Mobile image wrapping for the two biographical sections */
+        @media (max-width: 768px) {
+            #about-humble-image-story,
+            #about-marriage-image-story {
+                display: flow-root !important;
+                margin-bottom: 2rem;
+            }
+
+            #about-humble-image-story > img {
+                float: right;
+                width: 42% !important;
+                height: 190px !important;
+                object-fit: cover;
+                margin: 4px 0 12px 14px;
+            }
+
+            #about-marriage-image-story > img {
+                float: left;
+                width: 42% !important;
+                height: 190px !important;
+                object-fit: cover;
+                margin: 4px 14px 12px 0;
+            }
+        }
+
+        @media (max-width: 380px) {
+            #about-humble-image-story > img,
+            #about-marriage-image-story > img {
+                width: 40% !important;
+                height: 155px !important;
+            }
+        }
+
     </style>
 </head>
 <body class="antialiased">
@@ -205,8 +239,9 @@
                 </section>
 
                 <!-- HUMBLE BEGINNINGS IMAGE + TEXT -->
-                <section class="grid md:grid-cols-2 gap-8 mb-12">
-                    <div>
+                <section id="about-humble-image-story" class="grid md:grid-cols-2 gap-8 mb-12">
+                    <img src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781708130/1781707580342_hpqxa7.jpg" class="w-full h-64 object-cover shadow-lg md:order-2" alt="Prophet Samuel Adegboyega" data-media-slot="about-prophet">
+                    <div class="md:order-1">
                         <p class="text-sm text-gray-600 leading-loose text-justify" data-translate="humbleP5">
                             Samuel was born in a village without modern medical facilities or maternity care. Looking back over the years, Prophet Adegboyega has often described these circumstances as undeniable evidence that God's purpose cannot be destroyed by human weakness, poverty, or adversity. What appeared impossible from a human perspective became the beginning of a life that would later influence thousands across generations.
                         </p>
@@ -214,7 +249,6 @@
                             Rather than viewing his mother's actions as rejection, he came to understand them through the lens of compassion. He recognised that they reflected the desperation of a woman weighed down by poverty, grief, and uncertainty rather than a lack of love. In later years, his mother openly shared this testimony before the church, celebrating God's preserving grace and rejoicing that the child she once feared bringing into the world had become a servant of God. She eventually accepted Christ, became an active member of SPAC Worldwide, and faithfully served as a Deaconess.
                         </p>
                     </div>
-                    <img src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781708130/1781707580342_hpqxa7.jpg" class="w-full h-64 object-cover shadow-lg" alt="Prophet Samuel Adegboyega" data-media-slot="about-prophet">
                 </section>
 
                 <div class="divider"></div>
@@ -325,8 +359,9 @@
             <div class="divider"></div>
 
             <!-- MARRIAGE AND FAMILY LIFE -->
-            <section class="grid md:grid-cols-2 gap-8 mb-12">
-                <div>
+            <section id="about-marriage-image-story" class="grid md:grid-cols-2 gap-8 mb-12">
+                <img src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0016_j1t2fj.jpg" class="w-full h-64 object-cover shadow-lg md:order-2" alt="Prophet and Mrs. Adegboyega" data-media-slot="about-couple">
+                <div class="md:order-1">
                     <h3 class="text-2xl font-bold mb-4 uppercase tracking-widest text-[#007fc6]" data-translate="marriageTitle">Marriage and Family Life</h3>
                     <p class="text-sm text-gray-600 leading-loose text-justify mb-4" data-translate="marriageP1">
                         While Prophet Samuel Ajayi Adegboyega's public ministry has touched countless lives, he has always maintained that the strength of any lasting ministry begins with the strength of the home. Throughout the years, he has regarded his family not merely as a personal blessing but as an essential part of the calling God entrusted to him. His marriage has stood as a testimony to partnership, faithfulness, and shared commitment to the work of the Gospel.
@@ -344,7 +379,6 @@
                         One of their children, Pastor Tobi Adegboyega, would later continue the family's ministerial legacy by leading SPAC Nxtion Family in the United Kingdom, extending the influence of the ministry beyond Nigeria's borders. Throughout the growth of SPAC Worldwide, Mrs. Comfort Adegboyega remained far more than the wife of a church leader. She became a trusted partner in ministry, supporting pastoral care, discipleship, women's ministry, church administration, and numerous outreach programmes. Her quiet strength, humility, and unwavering support have been recognised by many within the ministry as indispensable to its growth and stability. For Prophet Adegboyega, marriage has never been viewed simply as a personal relationship but as a divine partnership through which God fulfils His purposes.
                     </p>
                 </div>
-                <img src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707364/IMG-20260617-WA0016_j1t2fj.jpg" class="w-full h-64 object-cover shadow-lg" alt="Prophet and Mrs. Adegboyega" data-media-slot="about-couple">
             </section>
 
             <div class="divider"></div>
