@@ -33,8 +33,8 @@
     .header-nav a:hover,.header-nav a[aria-current=page] { color:#80c8ef; }
     .header-label { color:#fff; font-size:10px; font-weight:800; letter-spacing:.13em; white-space:nowrap; }
     .main-content { flex:1; width:100%; display:grid; place-items:center; padding:clamp(22px,4vh,42px) 22px; }
-    .login-layout { width:min(100%,1120px); display:grid; grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr); align-items:stretch; gap:34px; }
-    .scripture-panel { position:relative; min-height:570px; overflow:hidden; display:flex; align-items:flex-end; padding:30px; background:#0b132b; }
+    .login-layout { width:min(100%,1180px); display:grid; grid-template-columns:minmax(0,1fr) minmax(390px,.9fr); align-items:center; gap:clamp(20px,3vw,34px); }
+    .scripture-panel { position:relative; min-height:520px; overflow:hidden; display:flex; align-items:flex-end; padding:30px; background:#0b132b; }
     .scripture-image { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; opacity:1; filter:none; transform:none; }
     .verse-card { position:relative; z-index:1; width:min(100%,590px); padding:22px 24px; background:#0b132b; color:#fff; border-left:4px solid #c59a5a; }
     .verse-card p { margin:0; font-size:clamp(17px,2vw,25px); font-weight:600; line-height:1.55; opacity:1; transform:translateX(0); transition:opacity .45s ease,transform .45s ease; }
@@ -42,7 +42,7 @@
     .verse-card span { display:block; margin-top:12px; color:#e4c28f; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
     .login-wrap { width:100%; padding:0; border:0; border-radius:0; background:none; box-shadow:none; animation:none; }
     .login-wrap::before { display:none; }
-    .login-card { height:100%; padding:clamp(28px,4vw,42px); border:1px solid #d9dee5; border-radius:0; background:#fff; color:var(--ink); box-shadow:none; }
+    .login-card { height:auto; width:100%; padding:clamp(28px,3vw,40px); border:1px solid #d9dee5; border-radius:0; background:#fff; color:var(--ink); box-shadow:none; }
     .card-kicker { display:block; margin-bottom:12px; color:var(--blue); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
     .login-card h2 { margin:0 0 10px; color:#101828; font-size:clamp(25px,3vw,32px); font-weight:800; letter-spacing:.01em; }
     .card-description { margin:0 0 26px; color:var(--muted); font-size:14px; line-height:1.7; }
