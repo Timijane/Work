@@ -25,10 +25,10 @@
         },
         {
           "@type": "Question",
-          "name": "What is the Focus For The Future (FFF) program?",
+          "name": "What is the Scholarship Programme?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FFF is a philanthropic initiative founded by Prophet Samuel Adegboyega dedicated to youth empowerment, educational advancement, scholarships, mentorship, and community development."
+            "text": "Scholarship Programme is a philanthropic initiative founded by Prophet Samuel Adegboyega dedicated to youth empowerment, educational advancement, scholarships, mentorship, and community development."
           }
         },
         {
@@ -192,6 +192,30 @@
 
         @supports not (height: 100dvh) { .hero { min-height: 85vh; } }
         @supports (height: 100dvh) { .hero { min-height: 85dvh; } }
+
+        /* Homepage responsive stability */
+        html, body { width:100%; max-width:100%; overflow-x:clip; }
+        @supports not (overflow: clip) { html, body { overflow-x:hidden; } }
+        body, main, header, footer, section, article, nav, .max-w-6xl, .max-w-5xl { min-width:0; }
+        img, video, iframe { max-width:100%; }
+        #dynamic-blog-content, #dynamic-blog-content * { min-width:0; }
+        #dynamic-blog-content img { display:block; width:100%; }
+        #homepage-featured-video-title { overflow-wrap:anywhere; }
+        @media (max-width: 768px) {
+            #navbar { width:100%; max-width:100%; }
+            #navbar nav { max-width:100%; flex-wrap:wrap; }
+            #dynamic-blog-content .homepage-secondary-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+            #dynamic-blog-content .homepage-featured-card { flex-direction:column !important; }
+            #dynamic-blog-content .homepage-featured-card > img { width:100% !important; height:190px !important; }
+            #dynamic-blog-content .homepage-post-card h3 { font-size:clamp(11px,3vw,14px); }
+            #dynamic-blog-content .homepage-post-card p { font-size:11px; }
+            #dynamic-blog-content .homepage-post-card a { font-size:9px; }
+        }
+        @media (max-width: 360px) {
+            #dynamic-blog-content .homepage-secondary-grid { gap:8px !important; }
+            #dynamic-blog-content .homepage-post-card .post-card-body { padding:9px !important; }
+        }
+
     </style>
 </head>
 <body class="antialiased">
@@ -219,7 +243,7 @@
         <nav class="flex flex-wrap justify-center items-center gap-3 md:gap-10 font-bold text-[8px] md:text-[12px] tracking-wider uppercase w-full md:w-auto">
             <a href="about.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navAbout">About</a>
             <a href="view.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navSermons">Sermons</a>
-            <a href="FFF.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md">FFF</a>
+            <a href="FFF.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md">Scholarship</a>
             <a href="blog.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navBlog">Blog</a>
             <a href="contact.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navContact">Contact</a>
             <button class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md text-xs md:text-lg">🔍</button>
@@ -254,7 +278,7 @@
             </h1>
             <div class="grid grid-cols-2 gap-2 md:gap-3 mt-6 md:mt-10 max-w-xs md:max-w-sm mx-auto w-full">
                 <a href="view.html" class="bg-[#007fc6] text-white text-[8px] md:text-[10px] font-bold px-2 md:px-4 py-2.5 md:py-3 uppercase tracking-widest shadow-lg hover:bg-[#006096] transition-smooth hover:-translate-y-1 flex items-center justify-center text-center rounded-sm" id="btnWatchLive">Watch Live</a>
-                <a href="FFF.html" class="bg-white/10 backdrop-blur-md border border-white/30 text-white text-[8px] md:text-[10px] font-bold px-2 md:px-4 py-2.5 md:py-3 uppercase tracking-widest hover:bg-white/20 transition-smooth hover:-translate-y-1 flex items-center justify-center text-center rounded-sm" id="btnRegisterFFF">Read More About FFF</a>
+                <a href="FFF.html" class="bg-white/10 backdrop-blur-md border border-white/30 text-white text-[8px] md:text-[10px] font-bold px-2 md:px-4 py-2.5 md:py-3 uppercase tracking-widest hover:bg-white/20 transition-smooth hover:-translate-y-1 flex items-center justify-center text-center rounded-sm" id="btnRegisterFFF">Explore Scholarship</a>
             </div>
         </div>
     </section>
@@ -265,7 +289,7 @@
             <h2 class="text-xl md:text-3xl font-bold text-gray-900 mb-4 md:mb-6" id="aboutTitle">About Prophet Samuel Adegboyega</h2>
             <div class="text-base md:text-lg text-gray-600 leading-relaxed mb-4 md:mb-6 space-y-3 text-justify" id="aboutText">
                 <p><span class="font-bold">Prophet Samuel Ajayi Adegboyega</span> is a Nigerian pastor, prophet, administrator, author, philanthropist, and Christian leader whose life has been devoted to proclaiming the Gospel of Jesus Christ and raising generations of believers through prayer, holiness, discipleship, and faithful biblical teaching. As the Founder, President, and First General Overseer of the Salvation Proclaimers Anointed Church (SPAC) Worldwide, he has faithfully served God for more than five decades, leading a ministry that has transformed thousands of lives across Nigeria and beyond.</p>
-                <p>From humble beginnings in a rural village in Ogun State to a distinguished corporate career and an enduring legacy in Christian ministry, his journey is a remarkable testimony of God's grace, unwavering faith, and sacrificial obedience. Through SPAC Worldwide and the humanitarian initiative, Focus for the Future (FFF), he continues to impact lives through spiritual leadership, youth empowerment, education, and community development.</p>
+                <p>From humble beginnings in a rural village in Ogun State to a distinguished corporate career and an enduring legacy in Christian ministry, his journey is a remarkable testimony of God's grace, unwavering faith, and sacrificial obedience. Through SPAC Worldwide and the humanitarian initiative, Scholarship Programme, he continues to impact lives through spiritual leadership, youth empowerment, education, and community development.</p>
                 <p class="text-[#007fc6] font-medium">Discover the inspiring story behind the man, the ministry, and the legacy that continue to influence generations.</p>
             </div>
             <a href="about.html" class="inline-block border-2 border-[#007fc6] text-[#007fc6] hover:bg-[#007fc6] hover:text-white transition-smooth px-5 md:px-8 py-2.5 md:py-3 text-[10px] md:text-[11px] font-bold uppercase tracking-widest rounded-sm" data-translate="readMoreBtn">Read Full Biography →</a>
@@ -273,57 +297,36 @@
         
         <div class="space-y-4 md:space-y-6" data-aos="fade-left">
             <img src="https://res.cloudinary.com/dmbjrohtn/image/upload/v1781707363/IMG-20260617-WA0007_p9oyh1.jpg" alt="Prophet Samuel" class="w-full h-48 md:h-80 object-cover rounded-sm shadow-xl" data-media-slot="homepage-prophet-feature">
-            <a href="view.html" class="block relative group rounded-sm overflow-hidden shadow-2xl bg-black border-2 border-[#007fc6] hover:border-[#C8963E] transition-smooth">
-                <img src="https://img.youtube.com/vi/0T-UkqHXPpg/maxresdefault.jpg" alt="Who is Prophet Samuel - Documentary" class="w-full h-32 md:h-48 object-cover opacity-50 group-hover:scale-105 transition-smooth">
-                <div class="absolute inset-0 flex items-center p-4 md:p-6 gap-4 md:gap-6 bg-gradient-to-r from-black/70 to-transparent">
-                    <div class="w-12 h-12 md:w-16 md:h-16 bg-[#007fc6] rounded-full flex items-center justify-center text-white shadow-xl group-hover:scale-110 transition-smooth shrink-0 text-xl md:text-2xl">▶</div>
-                    <div>
-                        <h4 class="text-white font-bold text-sm md:text-xl" id="docTitle">Who is Prophet Samuel Adegboyega of SPAC Church</h4>
-                        <p class="text-[10px] md:text-sm text-gray-300 uppercase tracking-widest mt-1" data-translate="watchDoc">🎬 Watch Documentary</p>
+            <a id="homepage-documentary-card" href="view.html" class="block relative group rounded-sm overflow-hidden shadow-2xl bg-black border-2 border-[#007fc6] hover:border-[#C8963E] transition-smooth" aria-label="Watch the SPAC Worldwide documentary">
+                    <img id="homepage-documentary-image" src="https://img.youtube.com/vi/BJlQXzsfq1A/maxresdefault.jpg" alt="SPAC Worldwide Documentary" class="w-full h-32 md:h-48 object-cover opacity-60 group-hover:scale-105 transition-smooth">
+                    <div class="absolute inset-0 flex items-center p-4 md:p-6 gap-4 md:gap-6 bg-gradient-to-r from-black/75 to-transparent">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-[#007fc6] rounded-full flex items-center justify-center text-white shadow-xl group-hover:scale-110 transition-smooth shrink-0 text-xl md:text-2xl">▶</div>
+                        <div class="min-w-0">
+                            <span class="text-[9px] md:text-[10px] text-[#58b8ed] uppercase tracking-widest font-bold">SPAC Documentary</span>
+                            <h4 class="text-white font-bold text-sm md:text-xl leading-snug" id="docTitle">Who is Prophet Samuel Adegboyega of SPAC Church</h4>
+                            <p class="text-[10px] md:text-sm text-gray-300 uppercase tracking-widest mt-1" data-translate="watchDoc">🎬 Watch Documentary</p>
+                        </div>
                     </div>
-                </div>
-            </a>
+                </a>
+
         </div>
     </section>
 
-    <section class="relative bg-black text-white py-14 md:py-24 px-3 md:px-6 text-center overflow-hidden">
-        <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://img.youtube.com/vi/qXMHEvXepZM/maxresdefault.jpg');"></div>
-        <div class="relative z-10 max-w-3xl mx-auto" data-aos="zoom-in">
-            <h2 class="text-xl md:text-4xl lg:text-5xl font-light mb-3 md:mb-4 drop-shadow-lg" id="anointingTitle">Anointing and fresh fire convention</h2>
-            <p class="text-[9px] md:text-xs text-gray-300 mb-5 md:mb-8 uppercase tracking-widest font-semibold">Prophet Samuel Adegboyega</p>
-            <a href="view.html" class="inline-flex items-center gap-2 md:gap-3 bg-[#007fc6] hover:bg-[#006096] transition-smooth text-white text-[9px] md:text-xs font-bold px-5 md:px-8 py-3 md:py-4 uppercase tracking-widest shadow-xl rounded-sm" data-translate="watchMessageBtn">
-                <span class="text-base md:text-xl">▶</span> Watch This Message
-            </a>
+    <section id="homepage-video-library" class="bg-[#f7f8fa] border-y border-gray-200 py-10 md:py-16 px-3 md:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 md:mb-8">
+                <div>
+                    <span class="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase text-[#007fc6]">SPAC Worldwide</span>
+                    <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mt-2">Featured Messages</h2>
+                    <p class="text-sm md:text-base text-gray-600 mt-2">Watch selected messages, teachings and services.</p>
+                </div>
+                <a href="view.html" class="inline-flex items-center gap-2 text-[#007fc6] hover:text-[#006096] font-bold text-xs md:text-sm uppercase tracking-wider">View All Videos <span aria-hidden="true">→</span></a>
+            </div>
+            <div id="homepage-featured-videos" class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6" aria-live="polite">
+                <p class="text-sm text-gray-500">Loading featured videos…</p>
+            </div>
         </div>
     </section>
-
-    <section class="max-w-6xl mx-auto py-8 md:py-16 px-3 md:px-6 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-        <a href="view.html" class="group block bg-white rounded-sm shadow-md hover:shadow-xl transition-smooth p-3 border border-gray-100" data-aos="fade-up">
-            <div class="relative aspect-video bg-[#0b132b] rounded-sm overflow-hidden mb-3 md:mb-4 flex items-center justify-center">
-                <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=800&q=80" alt="Prophecy Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" data-media-slot="homepage-prophecy-card">
-                <div class="absolute z-10 text-center pointer-events-none mb-6">
-                    <span class="text-white font-black text-lg md:text-3xl tracking-[0.2em] uppercase drop-shadow-xl" id="prophecyOverlay">Prophecy</span>
-                </div>
-                <div class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/40 transition-smooth z-20">
-                    <div class="w-10 h-10 md:w-14 md:h-14 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-[#007fc6] shadow-lg text-base md:text-lg pl-1 mt-8">▶</div>
-                </div>
-            </div>
-            <h3 class="text-sm md:text-lg font-bold text-gray-900 group-hover:text-[#007fc6] transition-smooth px-2" id="prophecyTitle">The prophecy</h3>
-            <p class="text-[8px] md:text-[10px] text-gray-500 uppercase tracking-widest mt-1 md:mt-2 px-2 pb-2">Samuel Adegboyega</p>
-        </a>
-        
-        <a href="view.html" class="group block bg-white rounded-sm shadow-md hover:shadow-xl transition-smooth p-3 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
-            <div class="relative aspect-video bg-gray-200 rounded-sm overflow-hidden mb-3 md:mb-4">
-                <img src="https://img.youtube.com/vi/y4OyVOLJGAI/maxresdefault.jpg" alt="Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-smooth">
-                    <div class="w-10 h-10 md:w-14 md:h-14 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-[#007fc6] shadow-lg text-base md:text-lg pl-1">▶</div>
-                </div>
-            </div>
-            <h3 class="text-sm md:text-lg font-bold text-gray-900 group-hover:text-[#007fc6] transition-smooth px-2" id="anointingServiceTitle">Anointing Service</h3>
-            <p class="text-[8px] md:text-[10px] text-gray-500 uppercase tracking-widest mt-1 md:mt-2 px-2 pb-2">Samuel Adegboyega</p>
-        </a>
-    </section>
-
     <section class="bg-gray-100 border-y border-gray-200 py-10 md:py-20 px-3 md:px-6">
         <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div class="order-2 md:order-1 grid grid-cols-2 gap-3 md:gap-4" data-aos="fade-right">
@@ -332,32 +335,30 @@
             </div>
             <div class="order-1 md:order-2" data-aos="fade-left">
                 <span class="text-[8px] md:text-[10px] font-bold tracking-widest text-[#007fc6] block mb-2 md:mb-3 uppercase" data-translate="youthLabel">Youth Empowerment</span>
-                <h2 class="text-xl md:text-3xl font-bold text-gray-900 mb-4 md:mb-6">Focus For The Future (FFF)</h2>
+                <h2 class="text-xl md:text-3xl font-bold text-gray-900 mb-4 md:mb-6">Scholarship Programme</h2>
                 <p class="text-base md:text-lg text-gray-600 leading-relaxed mb-4 md:mb-6 text-justify" id="fffText">
-                    FFF has helped hundreds of students to achieve what they thought could never be possible. The platform has helped them navigate life, find purpose, and provided the helping hands necessary to make their journey and goals easier to reach. Through scholarships, leadership training, and dedicated mentorship, FFF is actively building the next generation of global changemakers and spiritual leaders.
+                    Scholarship Programme has helped hundreds of students to achieve what they thought could never be possible. The platform has helped them navigate life, find purpose, and provided the helping hands necessary to make their journey and goals easier to reach. Through scholarships, leadership training, and dedicated mentorship, Scholarship Programme is actively building the next generation of global changemakers and spiritual leaders.
                 </p>
-                <a href="FFF.html" class="inline-block bg-[#0b132b] hover:bg-black transition-smooth text-white px-5 md:px-8 py-3 md:py-3.5 text-[10px] md:text-[11px] font-bold uppercase tracking-widest rounded-sm shadow-md" data-translate="fffBtn">Read More & Apply for FFF Program</a>
+                <a href="FFF.html" class="inline-block bg-[#0b132b] hover:bg-black transition-smooth text-white px-5 md:px-8 py-3 md:py-3.5 text-[10px] md:text-[11px] font-bold uppercase tracking-widest rounded-sm shadow-md" data-translate="fffBtn">Explore the Scholarship Programme</a>
             </div>
         </div>
     </section>
 
-    <section id="admin-blog-feed" class="bg-[#0b132b] text-white py-10 md:py-20 px-3 md:px-6 border-t-[6px] border-[#007fc6]">
-        <div class="max-w-4xl mx-auto" data-aos="fade-up">
-            <div class="text-center mb-6 md:mb-8">
-                <span class="text-[9px] md:text-[10px] text-[#007fc6] uppercase tracking-widest font-bold block" data-translate="dynamicFeed">Latest from the Blog</span>
+    <section id="admin-blog-feed" class="bg-[#0b132b] text-white py-12 md:py-20 px-3 md:px-6 border-t-[6px] border-[#007fc6]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-7 md:mb-10" data-aos="fade-up">
+                <span class="text-[9px] md:text-[10px] text-[#58b8ed] uppercase tracking-widest font-bold block mb-2">Latest from the Blog</span>
+                <h2 class="text-2xl md:text-4xl font-bold text-white">Insights, Faith & Inspiration</h2>
+                <p class="text-xs md:text-sm text-gray-300 mt-2">Read the latest messages and reflections from SPAC Worldwide.</p>
             </div>
-            
-            <div class="bg-white rounded-lg shadow-2xl p-5 md:p-10">
-                <div id="dynamic-blog-content" class="text-sm text-gray-700 space-y-5 max-w-3xl mx-auto leading-relaxed">
-                    <div class="text-center py-8 md:py-10">
-                        <div class="inline-block w-8 h-8 md:w-10 md:h-10 border-3 border-[#007fc6] border-t-transparent rounded-full animate-spin mb-3 md:mb-4"></div>
-                        <p class="text-gray-500 text-sm">Loading latest post from Firebase...</p>
-                    </div>
+            <div id="dynamic-blog-content" class="w-full min-w-0" aria-live="polite">
+                <div class="text-center py-10">
+                    <div class="inline-block w-8 h-8 border-3 border-[#007fc6] border-t-transparent rounded-full animate-spin mb-3"></div>
+                    <p class="text-gray-300 text-sm">Loading the latest five blog posts…</p>
                 </div>
-                
-                <div class="mt-6 md:mt-8 text-center">
-                    <a href="blog.html" class="inline-block bg-[#007fc6] text-white hover:bg-[#006096] transition-smooth px-6 md:px-10 py-3 md:py-3.5 text-[10px] md:text-[11px] font-bold uppercase tracking-widest rounded-sm shadow-md" data-translate="continueReading">Read More on Blog</a>
-                </div>
+            </div>
+            <div class="mt-8 md:mt-10 text-center">
+                <a href="blog.html" class="inline-flex items-center justify-center bg-[#007fc6] text-white hover:bg-[#006096] transition-smooth px-7 md:px-10 py-3.5 text-[10px] md:text-[11px] font-bold uppercase tracking-widest rounded-sm shadow-md">View All Blog Posts →</a>
             </div>
         </div>
     </section>
@@ -439,7 +440,7 @@
             <p class="text-xs md:text-sm text-gray-500 mb-6 md:mb-10" data-aos="fade-up" data-aos-delay="100" data-translate="followSub">Stay connected for daily inspiration and prophetic declarations.</p>
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-10 md:mb-20 max-w-5xl mx-auto">
-                <a href="https://www.instagram.com/samuelajayiadegboyega?igsh=MWphZGd2MWdwOTFmdQ==" target="_blank" class="relative group aspect-square rounded-sm overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="0">
+                <a href="https://www.instagram.com/spacministry_hq/" target="_blank" rel="noopener noreferrer" class="relative group aspect-square rounded-sm overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="0">
                     <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=600&q=80" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-smooth" data-media-slot="homepage-gallery-1">
                     <div class="absolute inset-0 bg-black/50 group-hover:bg-[#007fc6]/80 transition-smooth flex flex-col items-center justify-center text-white">
                         <span class="text-2xl md:text-3xl mb-1 md:mb-2">📷</span>
@@ -518,7 +519,7 @@
             <div>
                 <h5 class="text-white font-bold uppercase mb-4 md:mb-6 tracking-widest text-[10px] md:text-[11px] border-b border-gray-800 pb-2 inline-block" data-translate="footerInitiatives">Initiatives</h5>
                 <ul class="space-y-2 md:space-y-3">
-                    <li><a href="FFF.html" class="hover:text-white transition-colors">Focus For The Future (FFF)</a></li>
+                    <li><a href="FFF.html" class="hover:text-white transition-colors">Scholarship</a></li>
                 </ul>
             </div>
         </div>
@@ -589,51 +590,164 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
 
-        function loadLatestBlogPost() {
-            const container = document.getElementById('dynamic-blog-content');
+        function homepageEscape(value) {
+            return String(value == null ? "" : value).replace(/[&<>"']/g, char => ({
+                "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"
+            }[char]));
+        }
+
+        function homepagePostDate(post) {
+            if (post.date) return homepageEscape(post.date);
+            const value = post.publishedAt;
+            if (value && typeof value.toDate === "function") return value.toDate().toLocaleDateString();
+            if (value && value.seconds) return new Date(value.seconds * 1000).toLocaleDateString();
+            return "";
+        }
+
+        function renderHomepageBlogPosts(snapshot) {
+            const container = document.getElementById("dynamic-blog-content");
+            const posts = snapshot.docs.slice(0, 5).map(doc => ({id:doc.id, ...doc.data()}));
+            if (!posts.length) {
+                container.innerHTML = '<div class="rounded-lg bg-white text-center py-10 px-4"><p class="text-gray-500 text-sm">New blog posts will appear here soon.</p></div>';
+                return;
+            }
+            const featured = posts[0];
+            const featuredId = encodeURIComponent(featured.id);
+            const featuredTitle = homepageEscape(featured.title || "Untitled post");
+            const featuredImage = featured.image ? `<img src="${homepageEscape(featured.image)}" alt="${featuredTitle}" class="w-full md:w-1/2 h-56 md:h-[340px] object-cover" loading="lazy" onerror="this.style.display='none'">` : '<div class="w-full md:w-1/2 h-56 md:h-[340px] bg-gradient-to-br from-[#0b132b] to-[#007fc6] flex items-center justify-center text-5xl">📖</div>';
+            const featuredDate = homepagePostDate(featured);
+            const featuredExcerpt = homepageEscape(featured.excerpt || featured.subheading || "Read the latest message from SPAC Worldwide.");
+            const featuredCategory = featured.category ? `<span class="inline-block bg-[#007fc6] text-white text-[9px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider mb-3">${homepageEscape(featured.category)}</span>` : "";
+            const featuredCard = `
+                <article class="homepage-featured-card flex flex-col md:flex-row overflow-hidden rounded-lg bg-white text-gray-800 shadow-xl border border-white/10">
+                    ${featuredImage}
+                    <div class="flex-1 p-5 md:p-8 flex flex-col justify-center">
+                        ${featuredCategory}
+                        ${featuredDate ? `<span class="text-[10px] text-[#007fc6] uppercase tracking-widest font-bold mb-2">📅 ${featuredDate}</span>` : ""}
+                        <h3 class="text-xl md:text-3xl font-bold text-[#0b132b] leading-tight mb-3">${featuredTitle}</h3>
+                        ${featured.subheading ? `<p class="text-sm text-gray-500 italic mb-3">${homepageEscape(featured.subheading)}</p>` : ""}
+                        <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-5">${featuredExcerpt}</p>
+                        <div><a href="blog.html?post=${featuredId}" class="inline-flex items-center justify-center bg-[#007fc6] hover:bg-[#006096] text-white px-5 py-3 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-smooth">Read More →</a></div>
+                    </div>
+                </article>`;
+            const secondary = posts.slice(1,5);
+            const secondaryCards = secondary.map(post => {
+                const id = encodeURIComponent(post.id);
+                const title = homepageEscape(post.title || "Untitled post");
+                const date = homepagePostDate(post);
+                const image = post.image ? `<img src="${homepageEscape(post.image)}" alt="${title}" class="w-full aspect-[16/10] object-cover" loading="lazy" onerror="this.style.display='none'">` : '<div class="w-full aspect-[16/10] bg-gradient-to-br from-[#0b132b] to-[#007fc6] flex items-center justify-center text-3xl">📖</div>';
+                const excerpt = homepageEscape(post.excerpt || post.subheading || "Read this post from SPAC Worldwide.");
+                return `<article class="homepage-post-card flex flex-col overflow-hidden rounded-lg bg-white text-gray-800 shadow-lg border border-gray-100">
+                    ${image}
+                    <div class="post-card-body p-3 md:p-5 flex flex-col flex-1">
+                        ${date ? `<span class="text-[9px] text-[#007fc6] uppercase tracking-widest font-bold mb-2">📅 ${date}</span>` : ""}
+                        <h3 class="font-bold text-gray-900 leading-snug mb-2">${title}</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-4 flex-1">${excerpt}</p>
+                        <a href="blog.html?post=${id}" class="mt-auto inline-flex items-center justify-center self-start border border-[#007fc6] text-[#007fc6] hover:bg-[#007fc6] hover:text-white px-3 py-2 rounded-sm text-[9px] md:text-[10px] font-bold uppercase tracking-wider transition-smooth">Read More →</a>
+                    </div>
+                </article>`;
+            }).join("");
+            container.innerHTML = `<div class="space-y-5 md:space-y-7">${featuredCard}${secondary.length ? `<div class="homepage-secondary-grid grid grid-cols-2 gap-3 md:gap-5">${secondaryCards}</div>` : ""}</div>`;
+        }
+
+        function loadHomepageBlogPosts() {
+            const container = document.getElementById("dynamic-blog-content");
             if (!container) return;
-            
-            db.collection('posts')
-                .orderBy('publishedAt', 'desc')
-                .limit(1)
-                .get()
-                .then((snapshot) => {
-                    if (!snapshot.empty) {
-                        const latest = snapshot.docs[0].data();
-                        container.innerHTML = `
-                            <div class="text-left">
-                                ${latest.category ? `<span class="inline-block bg-[#007fc6] text-white text-[9px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-4">${latest.category}</span>` : ''}
-                                ${latest.date ? `<span class="block text-[10px] text-[#007fc6] uppercase tracking-widest font-bold mb-2">📅 ${latest.date}</span>` : ''}
-                                <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-3">${latest.title}</h3>
-                                ${latest.subheading ? `<p class="text-sm text-gray-500 italic mb-4">${latest.subheading}</p>` : ''}
-                                ${latest.image ? `<img src="${latest.image}" alt="${latest.title}" class="w-full rounded-lg mb-4 max-h-72 object-cover shadow-md" onerror="this.style.display='none'">` : ''}
-                                <p class="text-gray-600 leading-relaxed mb-3 text-base">${latest.excerpt || ''}</p>
-                                ${latest.excerpt2 ? `<p class="text-gray-600 leading-relaxed text-base">${latest.excerpt2}</p>` : ''}
-                            </div>
-                        `;
-                    } else {
-                        container.innerHTML = `
-                            <div class="text-center py-8">
-                                <p class="text-gray-400 text-4xl mb-4">📝</p>
-                                <p class="text-gray-500 text-base">Daily inspiration and prophetic declarations coming soon.</p>
-                                <p class="text-gray-400 text-xs mt-2">Check back for fresh content from Prophet Samuel Adegboyega.</p>
-                            </div>
-                        `;
-                    }
-                })
-                .catch((error) => {
-                    console.error('Firebase error:', error);
-                    container.innerHTML = `
-                        <div class="text-center py-8">
-                            <p class="text-gray-400 text-4xl mb-4">📝</p>
-                            <p class="text-gray-500 text-base">Daily inspiration and prophetic declarations coming soon.</p>
-                            <p class="text-gray-400 text-xs mt-2">Check back for fresh content from Prophet Samuel Adegboyega.</p>
-                        </div>
-                    `;
+            db.collection("posts").orderBy("publishedAt", "desc").limit(5).get()
+                .then(renderHomepageBlogPosts)
+                .catch(error => {
+                    console.error("Homepage blog feed:", error);
+                    container.innerHTML = '<div class="rounded-lg bg-white text-center py-8 px-4"><p class="text-gray-500 text-sm">Blog posts could not be loaded right now. Please visit the Blog page.</p><a href="blog.html" class="inline-block mt-4 bg-[#007fc6] text-white px-5 py-3 text-xs font-bold uppercase">Visit Blog</a></div>';
                 });
         }
 
-        loadLatestBlogPost();
+        function escapeHomepageVideoText(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[character]));
+  }
+
+  function safeHomepageThumbnail(video) {
+      const fallback = `https://img.youtube.com/vi/${encodeURIComponent(video.videoId)}/hqdefault.jpg`;
+      const candidate = String(video.thumbnail || "").trim();
+      if (!candidate) return fallback;
+      try {
+          const parsed = new URL(candidate, window.location.href);
+          return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : fallback;
+      } catch (_) { return fallback; }
+  }
+
+  function loadHomepageVideos() {
+      const documentaryCard = document.getElementById("homepage-documentary-card");
+      const documentaryImage = document.getElementById("homepage-documentary-image");
+      const featuredGrid = document.getElementById("homepage-featured-videos");
+      if (!documentaryCard || !documentaryImage || !featuredGrid) return;
+
+      db.collection("videos").where("published", "==", true).get().then(snapshot => {
+          const published = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).filter(video => video.videoId);
+          const timestamp = value => value && typeof value.toMillis === "function" ? value.toMillis() : (value && value.seconds ? value.seconds * 1000 : 0);
+          published.sort((a, b) => timestamp(b.createdAt || b.updatedAt) - timestamp(a.createdAt || a.updatedAt));
+
+          const documentary = published.find(video => video.homepageDocumentary === true)
+              || published.find(video => String(video.category || "").toLowerCase() === "documentary");
+          if (documentary) {
+              const title = String(documentary.title || "SPAC Worldwide Documentary");
+              documentaryCard.href = `view.html?video=${encodeURIComponent(documentary.videoId)}`;
+              documentaryCard.setAttribute("aria-label", `Watch ${title}`);
+              documentaryImage.src = safeHomepageThumbnail(documentary);
+              documentaryImage.alt = title;
+              const titleElement = document.getElementById("docTitle");
+              if (titleElement) titleElement.textContent = title;
+              documentaryCard.classList.remove("hidden");
+          } else {
+              documentaryCard.classList.add("hidden");
+          }
+
+          const featured = published.filter(video =>
+              video.featured === true &&
+              String(video.category || "").toLowerCase() !== "documentary" &&
+              video.homepageDocumentary !== true
+          ).slice(0, 4);
+
+          if (!featured.length) {
+              featuredGrid.innerHTML = '<p class="col-span-full rounded-sm border border-dashed border-gray-300 bg-white p-6 text-sm text-gray-500">Featured messages will appear here when the ministry publishes them.</p>';
+              return;
+          }
+
+          featuredGrid.innerHTML = featured.map(video => {
+              const title = String(video.title || "SPAC Worldwide Message");
+              const category = String(video.category || "Message").replace(/[_-]+/g, " ");
+              const speaker = String(video.speaker || "SPAC Worldwide");
+              const duration = String(video.duration || "");
+              const image = safeHomepageThumbnail(video);
+              const href = `view.html?video=${encodeURIComponent(video.videoId)}`;
+              return `
+                <a href="${escapeHomepageVideoText(href)}" class="group block min-w-0 overflow-hidden rounded-sm border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-xl">
+                    <div class="relative aspect-video overflow-hidden bg-[#0b132b]">
+                        <img src="${escapeHomepageVideoText(image)}" alt="${escapeHomepageVideoText(title)}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute left-3 top-3 rounded-sm bg-[#007fc6] px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-white">Featured</span>
+                        <span class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/35">
+                            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 pl-1 text-lg text-[#007fc6] shadow-lg">▶</span>
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <p class="mb-2 text-[10px] font-bold uppercase tracking-widest text-[#007fc6]">${escapeHomepageVideoText(category)}</p>
+                        <h3 class="break-words text-base font-bold leading-snug text-gray-900 group-hover:text-[#007fc6]">${escapeHomepageVideoText(title)}</h3>
+                        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-gray-500">
+                            <span>${escapeHomepageVideoText(speaker)}</span>
+                            ${duration ? `<span>${escapeHomepageVideoText(duration)}</span>` : ""}
+                        </div>
+                    </div>
+                </a>`;
+          }).join("");
+      }).catch(error => {
+          console.warn("Homepage videos:", error);
+          featuredGrid.innerHTML = '<p class="col-span-full text-sm text-gray-500">Videos could not be loaded right now. Please try again later.</p>';
+      });
+  }
+
+  loadHomepageBlogPosts();
+  loadHomepageVideos();
 
         document.getElementById('signupForm').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -656,10 +770,10 @@
             en: {
                 heroTitle: "Helping you become all God <br> created you to be.",
                 watchLive: "Watch Live",
-                registerFFF: "Read More About FFF",
+                registerFFF: "Explore Scholarship",
                 founderLabel: "Founder & General Overseer",
                 aboutTitle: "About Prophet Samuel Adegboyega",
-                aboutText: "Prophet Samuel Ajayi Adegboyega is a Nigerian pastor, prophet, administrator, author, philanthropist, and Christian leader whose life has been devoted to proclaiming the Gospel of Jesus Christ and raising generations of believers through prayer, holiness, discipleship, and faithful biblical teaching. As the Founder, President, and First General Overseer of the Salvation Proclaimers Anointed Church (SPAC) Worldwide, he has faithfully served God for more than five decades, leading a ministry that has transformed thousands of lives across Nigeria and beyond. From humble beginnings in a rural village in Ogun State to a distinguished corporate career and an enduring legacy in Christian ministry, his journey is a remarkable testimony of God's grace, unwavering faith, and sacrificial obedience. Through SPAC Worldwide and the humanitarian initiative, Focus for the Future (FFF), he continues to impact lives through spiritual leadership, youth empowerment, education, and community development. Discover the inspiring story behind the man, the ministry, and the legacy that continue to influence generations.",
+                aboutText: "Prophet Samuel Ajayi Adegboyega is a Nigerian pastor, prophet, administrator, author, philanthropist, and Christian leader whose life has been devoted to proclaiming the Gospel of Jesus Christ and raising generations of believers through prayer, holiness, discipleship, and faithful biblical teaching. As the Founder, President, and First General Overseer of the Salvation Proclaimers Anointed Church (SPAC) Worldwide, he has faithfully served God for more than five decades, leading a ministry that has transformed thousands of lives across Nigeria and beyond. From humble beginnings in a rural village in Ogun State to a distinguished corporate career and an enduring legacy in Christian ministry, his journey is a remarkable testimony of God's grace, unwavering faith, and sacrificial obedience. Through SPAC Worldwide and the humanitarian initiative, Scholarship Programme, he continues to impact lives through spiritual leadership, youth empowerment, education, and community development. Discover the inspiring story behind the man, the ministry, and the legacy that continue to influence generations.",
                 readMoreBtn: "Read Full Biography →",
                 docTitle: "Who is Prophet Samuel Adegboyega of SPAC Church",
                 watchDoc: "🎬 Watch Documentary",
@@ -669,8 +783,8 @@
                 prophecyTitle: "The prophecy",
                 anointingServiceTitle: "Anointing Service",
                 youthLabel: "Youth Empowerment",
-                fffText: "FFF has helped hundreds of students to achieve what they thought could never be possible. The platform has helped them navigate life, find purpose, and provided the helping hands necessary to make their journey and goals easier to reach. Through scholarships, leadership training, and dedicated mentorship, FFF is actively building the next generation of global changemakers and spiritual leaders.",
-                fffBtn: "Read More & Apply for FFF Program",
+                fffText: "Scholarship Programme has helped hundreds of students to achieve what they thought could never be possible. The platform has helped them navigate life, find purpose, and provided the helping hands necessary to make their journey and goals easier to reach. Through scholarships, leadership training, and dedicated mentorship, Scholarship Programme is actively building the next generation of global changemakers and spiritual leaders.",
+                fffBtn: "Explore the Scholarship Programme",
                 dynamicFeed: "Latest from the Blog",
                 continueReading: "Read More on Blog",
                 featuredResource: "Featured Resource",
@@ -711,10 +825,10 @@
             fr: {
                 heroTitle: "Vous aider à devenir tout ce que Dieu <br> vous a créé pour être.",
                 watchLive: "Regarder en direct",
-                registerFFF: "En savoir plus sur FFF",
+                registerFFF: "Découvrir les bourses",
                 founderLabel: "Fondateur & Surveillant Général",
                 aboutTitle: "À propos du Prophète Samuel Adegboyega",
-                aboutText: "Le Prophète Samuel Ajayi Adegboyega est un pasteur, prophète, administrateur, auteur, philanthrope et leader chrétien nigérian dont la vie a été consacrée à proclamer l'Évangile de Jésus-Christ et à élever des générations de croyants par la prière, la sainteté, le discipleship et l'enseignement biblique fidèle. En tant que Fondateur, Président et Premier Surveillant Général de l'Église Ointe des Proclamateurs du Salut (SPAC) Worldwide, il a fidèlement servi Dieu pendant plus de cinq décennies, menant un ministère qui a transformé des milliers de vies à travers le Nigeria et au-delà. Des humbles débuts dans un village rural de l'État d'Ogun à une carrière corporative distinguée et un héritage durable dans le ministère chrétien, son parcours est un témoignage remarquable de la grâce de Dieu, d'une foi inébranlable et d'une obéissance sacrificielle. À travers SPAC Worldwide et l'initiative humanitaire Focus for the Future (FFF), il continue d'impacter des vies par le leadership spirituel, l'autonomisation des jeunes, l'éducation et le développement communautaire. Découvrez l'histoire inspirante derrière l'homme, le ministère et l'héritage qui continuent d'influencer les générations.",
+                aboutText: "Le Prophète Samuel Ajayi Adegboyega est un pasteur, prophète, administrateur, auteur, philanthrope et leader chrétien nigérian dont la vie a été consacrée à proclamer l'Évangile de Jésus-Christ et à élever des générations de croyants par la prière, la sainteté, le discipleship et l'enseignement biblique fidèle. En tant que Fondateur, Président et Premier Surveillant Général de l'Église Ointe des Proclamateurs du Salut (SPAC) Worldwide, il a fidèlement servi Dieu pendant plus de cinq décennies, menant un ministère qui a transformé des milliers de vies à travers le Nigeria et au-delà. Des humbles débuts dans un village rural de l'État d'Ogun à une carrière corporative distinguée et un héritage durable dans le ministère chrétien, son parcours est un témoignage remarquable de la grâce de Dieu, d'une foi inébranlable et d'une obéissance sacrificielle. À travers SPAC Worldwide et l'initiative humanitaire Scholarship Programme, il continue d'impacter des vies par le leadership spirituel, l'autonomisation des jeunes, l'éducation et le développement communautaire. Découvrez l'histoire inspirante derrière l'homme, le ministère et l'héritage qui continuent d'influencer les générations.",
                 readMoreBtn: "Lire la biographie complète →",
                 docTitle: "Qui est le Prophète Samuel Adegboyega de l'Église SPAC",
                 watchDoc: "🎬 Voir le documentaire",
@@ -724,8 +838,8 @@
                 prophecyTitle: "La prophétie",
                 anointingServiceTitle: "Service d'Onction",
                 youthLabel: "Autonomisation des Jeunes",
-                fffText: "FFF a aidé des centaines d'étudiants à réaliser ce qu'ils pensaient impossible. La plateforme les a aidés à naviguer dans la vie, à trouver un but, et a fourni les mains secourables nécessaires pour rendre leur parcours et leurs objectifs plus faciles à atteindre. Grâce aux bourses, à la formation au leadership et au mentorat dédié, FFF construit activement la prochaine génération de bâtisseurs de changement mondiaux et de leaders spirituels.",
-                fffBtn: "En savoir plus et postuler au programme FFF",
+                fffText: "Scholarship Programme a aidé des centaines d'étudiants à réaliser ce qu'ils pensaient impossible. La plateforme les a aidés à naviguer dans la vie, à trouver un but, et a fourni les mains secourables nécessaires pour rendre leur parcours et leurs objectifs plus faciles à atteindre. Grâce aux bourses, à la formation au leadership et au mentorat dédié, Scholarship Programme construit activement la prochaine génération de bâtisseurs de changement mondiaux et de leaders spirituels.",
+                fffBtn: "Découvrir le programme de bourses",
                 dynamicFeed: "Dernières nouvelles du blog",
                 continueReading: "Lire plus sur le blog",
                 featuredResource: "Ressource en vedette",
@@ -766,10 +880,10 @@
             de: {
                 heroTitle: "Ihnen helfen, alles zu werden, was Gott <br> für Sie vorgesehen hat.",
                 watchLive: "Live ansehen",
-                registerFFF: "Mehr über FFF erfahren",
+                registerFFF: "Stipendien entdecken",
                 founderLabel: "Gründer & Generalaufseher",
                 aboutTitle: "Über Prophet Samuel Adegboyega",
-                aboutText: "Prophet Samuel Ajayi Adegboyega ist ein nigerianischer Pastor, Prophet, Administrator, Autor, Philanthrop und christlicher Führer, dessen Leben der Verkündigung des Evangeliums von Jesus Christus und der Erziehung von Gläubigergenerationen durch Gebet, Heiligkeit, Jüngerschaft und treue biblische Lehre gewidmet war. Als Gründer, Präsident und Erster Generalaufseher der Salvation Proclaimers Anointed Church (SPAC) Worldwide hat er Gott über fünf Jahrzehnte treu gedient und ein Ministerium geleitet, das Tausende von Leben in Nigeria und darüber hinaus verändert hat. Von bescheidenen Anfängen in einem ländlichen Dorf im Bundesstaat Ogun bis zu einer angesehenen Unternehmenskarriere und einem bleibenden Erbe im christlichen Dienst ist seine Reise ein bemerkenswertes Zeugnis von Gottes Gnade, unerschütterlichem Glauben und opferbereitem Gehorsam. Durch SPAC Worldwide und die humanitäre Initiative Focus for the Future (FFF) wirkt er weiterhin durch geistliche Führung, Jugendförderung, Bildung und Gemeindeentwicklung. Entdecken Sie die inspirierende Geschichte hinter dem Mann, dem Dienst und dem Vermächtnis, das weiterhin Generationen beeinflusst.",
+                aboutText: "Prophet Samuel Ajayi Adegboyega ist ein nigerianischer Pastor, Prophet, Administrator, Autor, Philanthrop und christlicher Führer, dessen Leben der Verkündigung des Evangeliums von Jesus Christus und der Erziehung von Gläubigergenerationen durch Gebet, Heiligkeit, Jüngerschaft und treue biblische Lehre gewidmet war. Als Gründer, Präsident und Erster Generalaufseher der Salvation Proclaimers Anointed Church (SPAC) Worldwide hat er Gott über fünf Jahrzehnte treu gedient und ein Ministerium geleitet, das Tausende von Leben in Nigeria und darüber hinaus verändert hat. Von bescheidenen Anfängen in einem ländlichen Dorf im Bundesstaat Ogun bis zu einer angesehenen Unternehmenskarriere und einem bleibenden Erbe im christlichen Dienst ist seine Reise ein bemerkenswertes Zeugnis von Gottes Gnade, unerschütterlichem Glauben und opferbereitem Gehorsam. Durch SPAC Worldwide und die humanitäre Initiative Scholarship Programme wirkt er weiterhin durch geistliche Führung, Jugendförderung, Bildung und Gemeindeentwicklung. Entdecken Sie die inspirierende Geschichte hinter dem Mann, dem Dienst und dem Vermächtnis, das weiterhin Generationen beeinflusst.",
                 readMoreBtn: "Vollständige Biografie lesen →",
                 docTitle: "Wer ist Prophet Samuel Adegboyega der SPAC Kirche",
                 watchDoc: "🎬 Dokumentation ansehen",
@@ -779,8 +893,8 @@
                 prophecyTitle: "Die Prophetie",
                 anointingServiceTitle: "Salbungsgottesdienst",
                 youthLabel: "Jugendförderung",
-                fffText: "FFF hat Hunderten von Studenten geholfen, das zu erreichen, was sie für unmöglich hielten. Die Plattform hat ihnen geholfen, das Leben zu meistern, einen Sinn zu finden, und die notwendige Unterstützung geboten, um ihren Weg und ihre Ziele leichter zu erreichen. Durch Stipendien, Führungstraining und engagiertes Mentoring baut FFF aktiv die nächste Generation globaler Veränderer und geistlicher Führer auf.",
-                fffBtn: "Mehr lesen & für FFF-Programm bewerben",
+                fffText: "Scholarship Programme hat Hunderten von Studenten geholfen, das zu erreichen, was sie für unmöglich hielten. Die Plattform hat ihnen geholfen, das Leben zu meistern, einen Sinn zu finden, und die notwendige Unterstützung geboten, um ihren Weg und ihre Ziele leichter zu erreichen. Durch Stipendien, Führungstraining und engagiertes Mentoring baut Scholarship Programme aktiv die nächste Generation globaler Veränderer und geistlicher Führer auf.",
+                fffBtn: "Stipendienprogramm entdecken",
                 dynamicFeed: "Neuestes vom Blog",
                 continueReading: "Weiterlesen im Blog",
                 featuredResource: "Empfohlene Ressource",
@@ -821,10 +935,10 @@
             yo: {
                 heroTitle: "Ṣe iranlọwọ fun ọ lati di gbogbo ohun ti Ọlọrun <br> dá ọ lati jẹ.",
                 watchLive: "Wo Laaye",
-                registerFFF: "Ka siwaju nipa FFF",
+                registerFFF: "Wo eto sikolashipu",
                 founderLabel: "Oludasile & Alabojuto Gbogbogbo",
                 aboutTitle: "Nipa Woli Samuel Adegboyega",
-                aboutText: "Woli Samuel Ajayi Adegboyega jẹ Aguntan Naijiria, Woli, Alakoso, Onkọwe, Oninuure, ati Olori Kristiani ti igbesi aye rẹ ti yasọtọ si kede Ihinrere Jesu Kristi ati igbega awọn iran onigbagbọ nipasẹ adura, iwa-mimọ, ọmọ-ẹhin, ati ẹkọ Bibeli tootọ. Gẹgẹbi Oludasile, Alakoso, ati Alabojuto Gbogbogbo Akọkọ ti Ile-ijọsin Ẹni-ami-ororo Awọn Apolongo Igbala (SPAC) Kariaye, o ti sin Ọlọrun ni otito fun ohun ti o ju ewadun marun lọ, ti o n dari iṣẹ-iranṣẹ ti o ti yi ẹgbẹẹgbẹrun awọn ẹmi pada ni Naijiria ati ni ikọja. Lati awọn ibẹrẹ irẹlẹ ni abule igberiko ni Ipinle Ogun si iṣẹ ile-iṣẹ ti o niyi ati ohun-ini ti o pẹ ninu iṣẹ-iranṣẹ Kristiani, irin-ajo rẹ jẹ ẹri iyalẹnu ti oore-ọfẹ Ọlọrun, igbagbọ ti ko nii, ati igbọran ti ara ẹni. Nipasẹ SPAC Kariaye ati ipilẹṣẹ omoniyan Focus for the Future (FFF), o tẹsiwaju lati ni ipa lori awọn igbesi aye nipasẹ idari ẹmí, ifiagbara fun awọn ọdọ, eto-ẹkọ, ati idagbasoke agbegbe. Ṣawari itan iwuri lẹhin ọkunrin naa, iṣẹ-iranṣẹ, ati ohun-ini ti o tẹsiwaju lati ni ipa lori awọn iran.",
+                aboutText: "Woli Samuel Ajayi Adegboyega jẹ Aguntan Naijiria, Woli, Alakoso, Onkọwe, Oninuure, ati Olori Kristiani ti igbesi aye rẹ ti yasọtọ si kede Ihinrere Jesu Kristi ati igbega awọn iran onigbagbọ nipasẹ adura, iwa-mimọ, ọmọ-ẹhin, ati ẹkọ Bibeli tootọ. Gẹgẹbi Oludasile, Alakoso, ati Alabojuto Gbogbogbo Akọkọ ti Ile-ijọsin Ẹni-ami-ororo Awọn Apolongo Igbala (SPAC) Kariaye, o ti sin Ọlọrun ni otito fun ohun ti o ju ewadun marun lọ, ti o n dari iṣẹ-iranṣẹ ti o ti yi ẹgbẹẹgbẹrun awọn ẹmi pada ni Naijiria ati ni ikọja. Lati awọn ibẹrẹ irẹlẹ ni abule igberiko ni Ipinle Ogun si iṣẹ ile-iṣẹ ti o niyi ati ohun-ini ti o pẹ ninu iṣẹ-iranṣẹ Kristiani, irin-ajo rẹ jẹ ẹri iyalẹnu ti oore-ọfẹ Ọlọrun, igbagbọ ti ko nii, ati igbọran ti ara ẹni. Nipasẹ SPAC Kariaye ati ipilẹṣẹ omoniyan Scholarship Programme, o tẹsiwaju lati ni ipa lori awọn igbesi aye nipasẹ idari ẹmí, ifiagbara fun awọn ọdọ, eto-ẹkọ, ati idagbasoke agbegbe. Ṣawari itan iwuri lẹhin ọkunrin naa, iṣẹ-iranṣẹ, ati ohun-ini ti o tẹsiwaju lati ni ipa lori awọn iran.",
                 readMoreBtn: "Ka itan igbesi aye ni kikun →",
                 docTitle: "Ta ni Woli Samuel Adegboyega ti Ile-ijọsin SPAC",
                 watchDoc: "🎬 Wo iwe itan",
@@ -834,8 +948,8 @@
                 prophecyTitle: "Asọtẹlẹ naa",
                 anointingServiceTitle: "Iṣẹ Ẹni-ami-ororo",
                 youthLabel: "Ifiagbara fun Ọdọ",
-                fffText: "FFF ti ṣe iranlọwọ fun ọgọọgọrun awọn ọmọ ile-iwe lati ṣaṣeyọri ohun ti wọn ro pe ko le ṣeeṣe rara. Syeedii naa ti ṣe iranlọwọ fun wọn lati lilö kiri igbesi aye, wa idi, ati pese awọn ọwọ iranlọwọ ti o nilati lati jẹ ki irin-ajo ati awọn ibi-afẹde wọn rọrun lati de. Nipasẹ awọn sikolashipu, ikẹkọ olori, ati itọnisọna ti a yasọtọ, FFF n kọ iran ti n bọ ti awọn oluṣe iyipada agbaye ati awọn olori ẹmí.",
-                fffBtn: "Ka siwaju & waye fun eto FFF",
+                fffText: "Scholarship Programme ti ṣe iranlọwọ fun ọgọọgọrun awọn ọmọ ile-iwe lati ṣaṣeyọri ohun ti wọn ro pe ko le ṣeeṣe rara. Syeedii naa ti ṣe iranlọwọ fun wọn lati lilö kiri igbesi aye, wa idi, ati pese awọn ọwọ iranlọwọ ti o nilati lati jẹ ki irin-ajo ati awọn ibi-afẹde wọn rọrun lati de. Nipasẹ awọn sikolashipu, ikẹkọ olori, ati itọnisọna ti a yasọtọ, Scholarship Programme n kọ iran ti n bọ ti awọn oluṣe iyipada agbaye ati awọn olori ẹmí.",
+                fffBtn: "Wo eto sikolashipu",
                 dynamicFeed: "Titun lati Bulọọgi",
                 continueReading: "Ka siwaju lori bulọọgi",
                 featuredResource: "Ohun elo ifihan",
@@ -876,10 +990,10 @@
             ha: {
                 heroTitle: "Taimaka muku zama duk abin da Allah <br> ya halicce ku ku zama.",
                 watchLive: "Kallo Kai Tsaye",
-                registerFFF: "Karanta ƙarin game da FFF",
+                registerFFF: "Duba shirin tallafin karatu",
                 founderLabel: "Wanda Ya Kafa & Babban Mai Kula",
                 aboutTitle: "Game da Annabi Samuel Adegboyega",
-                aboutText: "Annabi Samuel Ajayi Adegboyega fasto ne, annabi, mai gudanarwa, marubuci, mai taimakon jama'a, kuma shugaban Kirista na Najeriya wanda rayuwarsa ta sadaukar da kanta don shelar Bisharar Yesu Almasihu da kuma tashe tashen hankula na masu bi ta wurin addu'a, tsarki, almajiranci, da koyarwar Littafi Mai Tsarki mai aminci. A matsayinsa na Wanda Ya Kafa, Shugaba, da Babban Mai Kula na Farko na Cocin Salvation Proclaimers Anointed Church (SPAC) na Duniya, ya bauta wa Allah da aminci fiye da shekaru hamsin, yana jagorantar hidimar da ta canza dubban rayuka a Najeriya da wajenta. Daga mafari mai ƙasƙanci a ƙauyen karkara a Jihar Ogun zuwa aikin kamfani mai daraja da gadon dawwama a hidimar Kirista, tafiyarsa shaida ce ta ban mamaki na alherin Allah, bangaskiya marar karkarwa, da biyayya ta sadaukarwa. Ta hanyar SPAC na Duniya da shirin taimakon jama'a Focus for the Future (FFF), ya ci gaba da tasiri ga rayuka ta wurin jagoranci na ruhaniya, ƙarfafa matasa, ilimi, da ci gaban al'umma. Gano labarin mai ban sha'awa a bayan mutumin, hidimar, da gadon da ke ci gaba da tasiri ga tsararraki.",
+                aboutText: "Annabi Samuel Ajayi Adegboyega fasto ne, annabi, mai gudanarwa, marubuci, mai taimakon jama'a, kuma shugaban Kirista na Najeriya wanda rayuwarsa ta sadaukar da kanta don shelar Bisharar Yesu Almasihu da kuma tashe tashen hankula na masu bi ta wurin addu'a, tsarki, almajiranci, da koyarwar Littafi Mai Tsarki mai aminci. A matsayinsa na Wanda Ya Kafa, Shugaba, da Babban Mai Kula na Farko na Cocin Salvation Proclaimers Anointed Church (SPAC) na Duniya, ya bauta wa Allah da aminci fiye da shekaru hamsin, yana jagorantar hidimar da ta canza dubban rayuka a Najeriya da wajenta. Daga mafari mai ƙasƙanci a ƙauyen karkara a Jihar Ogun zuwa aikin kamfani mai daraja da gadon dawwama a hidimar Kirista, tafiyarsa shaida ce ta ban mamaki na alherin Allah, bangaskiya marar karkarwa, da biyayya ta sadaukarwa. Ta hanyar SPAC na Duniya da shirin taimakon jama'a Scholarship Programme, ya ci gaba da tasiri ga rayuka ta wurin jagoranci na ruhaniya, ƙarfafa matasa, ilimi, da ci gaban al'umma. Gano labarin mai ban sha'awa a bayan mutumin, hidimar, da gadon da ke ci gaba da tasiri ga tsararraki.",
                 readMoreBtn: "Karanta cikakken tarihin rayuwa →",
                 docTitle: "Wane ne Annabi Samuel Adegboyega na Cocin SPAC",
                 watchDoc: "🎬 Kalli takardun tarihi",
@@ -889,8 +1003,8 @@
                 prophecyTitle: "Annabcin",
                 anointingServiceTitle: "Hidimar Shafawa",
                 youthLabel: "Ƙarfafa Matasa",
-                fffText: "FFF ta taimaka wa ɗaruruwan ɗalibai su cimma abin da suke tsammanin ba zai taɓa yiwuwa ba. Dandalin ya taimaka musu su kewaya rayuwa, su sami manufa, kuma ya ba da hannayen taimako da ake buƙata don sauƙaƙe tafiyarsu da burinsu. Ta hanyar tallafin karatu, horar da jagoranci, da jagoranci mai sadaukarwa, FFF tana gina ƙarni na gaba na masu kawo canji na duniya da shugabannin ruhaniya.",
-                fffBtn: "Kara karantawa & nema don shirin FFF",
+                fffText: "Scholarship Programme ta taimaka wa ɗaruruwan ɗalibai su cimma abin da suke tsammanin ba zai taɓa yiwuwa ba. Dandalin ya taimaka musu su kewaya rayuwa, su sami manufa, kuma ya ba da hannayen taimako da ake buƙata don sauƙaƙe tafiyarsu da burinsu. Ta hanyar tallafin karatu, horar da jagoranci, da jagoranci mai sadaukarwa, Scholarship Programme tana gina ƙarni na gaba na masu kawo canji na duniya da shugabannin ruhaniya.",
+                fffBtn: "Duba shirin tallafin karatu",
                 dynamicFeed: "Sabon daga bulog",
                 continueReading: "Kara karantawa a bulog",
                 featuredResource: "Abin da aka fitar",
@@ -931,10 +1045,10 @@
             ig: {
                 heroTitle: "Na-enyere gị aka ịbụ ihe niile Chineke <br> kere gị ịbụ.",
                 watchLive: "Lelee Na Ndụ",
-                registerFFF: "Gụọ ọzọ banyere FFF",
+                registerFFF: "Lelee mmemme agụmakwụkwọ",
                 founderLabel: "Onye Nhazi & Onye Nlekọta Ọha",
                 aboutTitle: "Banyere Onye Amụma Samuel Adegboyega",
-                aboutText: "Onye Amụma Samuel Ajayi Adegboyega bụ onye ụkọchukwu Naijiria, onye amụma, onye nchịkwa, onye edemede, onye enyemaka, na onye ndu Ndị Kraịst nke ndụ ya raara onwe ya nye maka ịkpọsa Oziọma Jizọs Kraịst na ịzụlite ọgbọ nke ndị kwere ekwe site n'ekpere, ịdị nsọ, ịbụ ndị na-eso ụzọ, na nkuzi Akwụkwọ Nsọ kwesịrị ntụkwasị obi. Dịka Onye Nhazi, Onye Isi, na Onye Nlekọta Ọha nke Mbụ nke Ụka Mmanụ Nsọ nke Ndị Mgbasa Ozi Ọma nke Nzọpụta (SPAC) zuru ụwa ọnụ, o ji ikwesị ntụkwasị obi jee Chineke ozi ihe karịrị afọ iri ise, na-eduzi ozi nke gbanwere ọtụtụ puku ndụ na Naijiria na karịa. Site na mmalite dị umeala n'otu obodo nta n'ime ime obodo na Ogun State ruo n'ọrụ ụlọ ọrụ a ma ama na ihe nketa na-adịgide adịgide n'ozi Ndị Kraịst, njem ya bụ ihe akaebe dị ịrịba ama nke amara Chineke, okwukwe na-adịghị agbanwe agbanwe, na nrube isi nke ịchụ àjà. Site na SPAC zuru ụwa ọnụ na atụmatụ enyemaka Focus for the Future (FFF), ọ na-aga n'ihu na-emetụta ndụ site na nduzi ime mmụọ, ịkwado ndị ntorobịa, agụmakwụkwọ, na mmepe obodo. Chọpụta akụkọ na-akpali akpali n'azụ nwoke ahụ, ozi ahụ, na ihe nketa na-aga n'ihu na-emetụta ọgbọ.",
+                aboutText: "Onye Amụma Samuel Ajayi Adegboyega bụ onye ụkọchukwu Naijiria, onye amụma, onye nchịkwa, onye edemede, onye enyemaka, na onye ndu Ndị Kraịst nke ndụ ya raara onwe ya nye maka ịkpọsa Oziọma Jizọs Kraịst na ịzụlite ọgbọ nke ndị kwere ekwe site n'ekpere, ịdị nsọ, ịbụ ndị na-eso ụzọ, na nkuzi Akwụkwọ Nsọ kwesịrị ntụkwasị obi. Dịka Onye Nhazi, Onye Isi, na Onye Nlekọta Ọha nke Mbụ nke Ụka Mmanụ Nsọ nke Ndị Mgbasa Ozi Ọma nke Nzọpụta (SPAC) zuru ụwa ọnụ, o ji ikwesị ntụkwasị obi jee Chineke ozi ihe karịrị afọ iri ise, na-eduzi ozi nke gbanwere ọtụtụ puku ndụ na Naijiria na karịa. Site na mmalite dị umeala n'otu obodo nta n'ime ime obodo na Ogun State ruo n'ọrụ ụlọ ọrụ a ma ama na ihe nketa na-adịgide adịgide n'ozi Ndị Kraịst, njem ya bụ ihe akaebe dị ịrịba ama nke amara Chineke, okwukwe na-adịghị agbanwe agbanwe, na nrube isi nke ịchụ àjà. Site na SPAC zuru ụwa ọnụ na atụmatụ enyemaka Scholarship Programme, ọ na-aga n'ihu na-emetụta ndụ site na nduzi ime mmụọ, ịkwado ndị ntorobịa, agụmakwụkwọ, na mmepe obodo. Chọpụta akụkọ na-akpali akpali n'azụ nwoke ahụ, ozi ahụ, na ihe nketa na-aga n'ihu na-emetụta ọgbọ.",
                 readMoreBtn: "Gụọ akụkọ ndụ zuru ezu →",
                 docTitle: "Onye bụ Onye Amụma Samuel Adegboyega nke Ụka SPAC",
                 watchDoc: "🎬 Lelee ihe omume",
@@ -944,8 +1058,8 @@
                 prophecyTitle: "Amụma ahụ",
                 anointingServiceTitle: "Ozi Mmanụ Nsọ",
                 youthLabel: "Ịkwado Ndị Ntorobịa",
-                fffText: "FFF enyerela ọtụtụ narị ụmụ akwụkwọ aka imezu ihe ha chere na ọ gaghị ekwe omume. Usoro a enyerela ha aka ịnyagharịa ndụ, chọta nzube, ma nye aka enyemaka dị mkpa iji mee ka njem ha na ebumnuche ha dị mfe iru. Site na scholarships, ọzụzụ onye ndu, na nduzi raara onwe ya nye, FFF na-arụsi ọrụ ike iwulite ọgbọ na-abịa nke ndị na-eweta mgbanwe n'ụwa na ndị ndu ime mmụọ.",
-                fffBtn: "Gụọ ọzọ & tinye akwụkwọ maka mmemme FFF",
+                fffText: "Scholarship Programme enyerela ọtụtụ narị ụmụ akwụkwọ aka imezu ihe ha chere na ọ gaghị ekwe omume. Usoro a enyerela ha aka ịnyagharịa ndụ, chọta nzube, ma nye aka enyemaka dị mkpa iji mee ka njem ha na ebumnuche ha dị mfe iru. Site na scholarships, ọzụzụ onye ndu, na nduzi raara onwe ya nye, Scholarship Programme na-arụsi ọrụ ike iwulite ọgbọ na-abịa nke ndị na-eweta mgbanwe n'ụwa na ndị ndu ime mmụọ.",
+                fffBtn: "Lelee mmemme agụmakwụkwọ",
                 dynamicFeed: "Ọhụrụ site na blog",
                 continueReading: "Gụọ ọzọ na blog",
                 featuredResource: "Ihe enyere pụtara ihe",

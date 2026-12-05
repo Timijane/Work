@@ -173,7 +173,7 @@
         <nav class="flex flex-wrap justify-center items-center gap-3 md:gap-10 font-bold text-[8px] md:text-[12px] tracking-wider uppercase w-full md:w-auto">
             <a href="about.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navAbout">About</a>
             <a href="view.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navSermons">Sermons</a>
-            <a href="FFF.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md">FFF</a>
+            <a href="FFF.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md">Scholarship</a>
             <a href="blog.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md text-[#007fc6]" data-translate="navBlog">Blog</a>
             <a href="contact.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navContact">Contact</a>
             <button class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md text-xs md:text-lg">🔍</button>
@@ -233,7 +233,7 @@
         <h2 class="text-3xl font-bold mb-4" data-translate="ctaTitle">Stay Inspired Daily</h2>
         <p class="text-white/80 text-sm mb-8 max-w-2xl mx-auto" data-translate="ctaText">Follow Prophet Samuel Adegboyega on social media for daily prophetic declarations and spiritual encouragement.</p>
         <div class="flex flex-wrap justify-center gap-4">
-            <a href="https://www.instagram.com/samuelajayiadegboyega?igsh=MWphZGd2MWdwOTFmdQ==" target="_blank" rel="noopener" class="inline-block bg-white text-[#007fc6] hover:bg-gray-100 transition-smooth font-bold px-8 py-3.5 uppercase tracking-widest text-[11px] rounded-lg shadow-xl">📷 Instagram</a>
+            <a href="https://www.instagram.com/spacministry_hq/" target="_blank" rel="noopener noreferrer" class="inline-block bg-white text-[#007fc6] hover:bg-gray-100 transition-smooth font-bold px-8 py-3.5 uppercase tracking-widest text-[11px] rounded-lg shadow-xl">📷 Instagram</a>
             <a href="https://www.facebook.com/profile.php?id=100076974971967" target="_blank" rel="noopener" class="inline-block bg-white text-[#007fc6] hover:bg-gray-100 transition-smooth font-bold px-8 py-3.5 uppercase tracking-widest text-[11px] rounded-lg shadow-xl">📘 Facebook</a>
             <a href="https://youtube.com/@spacministryintl?si=c3IiCAbYjDl8hKKi" target="_blank" rel="noopener" class="inline-block bg-white text-[#007fc6] hover:bg-gray-100 transition-smooth font-bold px-8 py-3.5 uppercase tracking-widest text-[11px] rounded-lg shadow-xl">▶️ YouTube</a>
         </div>
@@ -266,7 +266,7 @@
             <div>
                 <h5 class="text-white font-bold uppercase mb-4 md:mb-6 tracking-widest text-[10px] md:text-[11px] border-b border-gray-800 pb-2 inline-block" data-translate="footerInitiatives">Initiatives</h5>
                 <ul class="space-y-2 md:space-y-3">
-                    <li><a href="FFF.html" class="hover:text-white transition-colors">Focus For The Future (FFF)</a></li>
+                    <li><a href="FFF.html" class="hover:text-white transition-colors">Scholarship</a></li>
                     <li><a href="about.html" class="hover:text-white transition-colors" data-translate="footerBible">SPAC Bible Championship</a></li>
                 </ul>
             </div>
@@ -280,7 +280,7 @@
                 </div>
             </div>
             <div class="text-gray-500">
-                <p>Built by <span class="text-white font-semibold">TRIANGLE Company</span></p>
+                <p>Built by <span class="text-white font-semibold">TRIANGLETECH</span></p>
                 <a href="https://wa.me/2349056658864?text=Hi%20TRIANGLETech%2C%20I%20want%20to%20make%20an%20enquiry%20on%20website%20development" target="_blank" rel="noopener" class="text-[#007fc6] hover:text-white transition-colors">09056658864</a>
             </div>
         </div>
@@ -359,6 +359,8 @@
                     
                     document.getElementById('blogPostCount').textContent = allPosts.length + ' posts';
                     renderBlogGrid();
+                    const requestedPostId = new URLSearchParams(window.location.search).get('post');
+                    if (requestedPostId) viewSinglePost(requestedPostId);
                 })
                 .catch((error) => {
                     console.error('Firebase error:', error);
@@ -449,7 +451,7 @@
                     </button>
                 </div>
                 <div class="flex justify-center gap-3 mt-3">
-                    <a href="https://www.instagram.com/samuelajayiadegboyega?igsh=MWphZGd2MWdwOTFmdQ==" target="_blank" rel="noopener" class="share-btn flex items-center gap-2 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider shadow-md">
+                    <a href="https://www.instagram.com/spacministry_hq/" target="_blank" rel="noopener noreferrer" class="share-btn flex items-center gap-2 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider shadow-md">
                         <span class="text-lg">📷</span> Follow on Instagram
                     </a>
                 </div>

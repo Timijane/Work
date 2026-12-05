@@ -150,7 +150,7 @@
         <nav class="flex flex-wrap justify-center items-center gap-3 md:gap-10 font-bold text-[8px] md:text-[12px] tracking-wider uppercase w-full md:w-auto">
             <a href="about.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navAbout">About</a>
             <a href="view.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md text-[#007fc6]" data-translate="navSermons">Sermons</a>
-            <a href="FFF.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md">FFF</a>
+            <a href="FFF.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md">Scholarship</a>
             <a href="blog.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navBlog">Blog</a>
             <a href="contact.html" class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md" data-translate="navContact">Contact</a>
             <button class="nav-link hover:text-[#007fc6] transition-smooth drop-shadow-md text-xs md:text-lg">🔍</button>
@@ -397,7 +397,7 @@
             <div>
                 <h5 class="text-white font-bold uppercase mb-4 md:mb-6 tracking-widest text-[10px] md:text-[11px] border-b border-gray-800 pb-2 inline-block" data-translate="footerInitiatives">Initiatives</h5>
                 <ul class="space-y-2 md:space-y-3">
-                    <li><a href="FFF.html" class="hover:text-white transition-colors">Focus For The Future (FFF)</a></li>
+                    <li><a href="FFF.html" class="hover:text-white transition-colors">Scholarship</a></li>
                     <li><a href="about.html" class="hover:text-white transition-colors" data-translate="footerBible">SPAC Bible Championship</a></li>
                 </ul>
             </div>
@@ -411,7 +411,7 @@
                 </div>
             </div>
             <div class="text-gray-500">
-                <p>Built by <span class="text-white font-semibold">TRIANGLE Company</span></p>
+                <p>Built by <span class="text-white font-semibold">TRIANGLETECH</span></p>
                 <a href="https://wa.me/2349056658864?text=Hi%20TRIANGLETech%2C%20I%20want%20to%20make%20an%20enquiry%20on%20website%20development" target="_blank" rel="noopener" class="text-[#007fc6] hover:text-white transition-colors">09056658864</a>
             </div>
         </div>
@@ -737,6 +737,11 @@
                 || validRecords[0];
 
             updateFeaturedVideo(featured);
+            const requestedVideoId = new URLSearchParams(window.location.search).get("video");
+            const requestedVideo = requestedVideoId
+                ? validRecords.find(video => video.videoId === requestedVideoId)
+                : null;
+            if (requestedVideo) updateFeaturedVideo(requestedVideo);
             applyVideoFilter();
 
             if (window.AOS && typeof AOS.refresh === 'function') {

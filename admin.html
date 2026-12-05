@@ -455,6 +455,13 @@
                     </label>
                   </div>
                   <div class="field full">
+                    <label style="display:flex;align-items:center;gap:10px;">
+                      <input type="checkbox" id="homepageDocumentaryInput">
+                      Homepage Documentary
+                    </label>
+                    <p class="helper">Show this published video in the homepage Documentary slot. Selecting it replaces the previous selection.</p>
+                  </div>
+                  <div class="field full">
                     <label for="videoDescriptionInput">Description</label>
                     <textarea class="field-control" id="videoDescriptionInput" rows="4" placeholder="Write a short description of this video"></textarea>
                   </div>
@@ -733,6 +740,7 @@
       $("videoDisplayDateInput").value = video?.displayDate || "";
       $("videoSpeakerInput").value = video?.speaker || "";
       $("videoFeaturedInput").checked = video?.featured === true;
+      $("homepageDocumentaryInput").checked = video?.homepageDocumentary === true;
       $("videoDescriptionInput").value = video?.description || "";
       $("videoThumbnailInput").value = video?.thumbnail || "";
       $("videoPublishedInput").checked = video?.published === true;
@@ -1024,51 +1032,49 @@
 
     async function saveVideo(event) {
       event.preventDefault();
-
       const title = $("videoTitleInput").value.trim();
       const videoId = extractYouTubeId($("videoUrlInput").value);
       const category = $("videoCategoryInput").value;
       const editingId = $("editingVideoId").value;
+      const wantsFeatured = $("videoFeaturedInput").checked;
+      const wantsHomepageDocumentary = $("homepageDocumentaryInput").checked;
+      const isDocumentaryCategory = String(category).toLowerCase() === "documentary";
 
-      if (!title) {
-        setVideoFormMessage("Enter a video title.");
-        return;
-      }
-
-      if (!videoId) {
-        setVideoFormMessage("Enter a valid YouTube URL or 11-character video ID.");
-        return;
-      }
-
-      if (!category) {
-        setVideoFormMessage("Select a video category.");
-        return;
-      }
+      if (!title) return setVideoFormMessage("Enter a video title.");
+      if (!videoId) return setVideoFormMessage("Enter a valid YouTube URL or 11-character video ID.");
+      if (!category) return setVideoFormMessage("Select a video category.");
+      if (wantsHomepageDocumentary && !isDocumentaryCategory)
+        return setVideoFormMessage("Choose the Documentary category before selecting the homepage Documentary slot.");
+      if (wantsHomepageDocumentary && !$("videoPublishedInput").checked)
+        return setVideoFormMessage("Publish the video before assigning it to the homepage Documentary slot.");
+      if (isDocumentaryCategory && wantsFeatured)
+        return setVideoFormMessage("Documentary videos use the separate Documentary slot and cannot also be Featured.");
 
       const customThumbnail = $("videoThumbnailInput").value.trim();
-
       if (customThumbnail) {
         try {
           const parsedThumbnail = new URL(customThumbnail);
-          if (!["https:", "http:"].includes(parsedThumbnail.protocol)) {
-            throw new Error("Invalid protocol");
-          }
-        } catch (_) {
-          setVideoFormMessage("Enter a valid thumbnail URL.");
-          return;
-        }
+          if (!["https:", "http:"].includes(parsedThumbnail.protocol)) throw new Error("Invalid protocol");
+        } catch (_) { return setVideoFormMessage("Enter a valid thumbnail URL."); }
       }
 
+      const otherFeaturedCount = videos.filter(video =>
+        video.id !== editingId && video.featured === true &&
+        String(video.category || "").toLowerCase() !== "documentary" &&
+        video.homepageDocumentary !== true
+      ).length;
+      if (wantsFeatured && otherFeaturedCount >= 4)
+        return setVideoFormMessage("The homepage already has four Featured videos. Unfeature one before adding another.");
+
       const payload = {
-        title,
-        videoId,
-        category,
+        title, videoId, category,
         description: $("videoDescriptionInput").value.trim(),
         duration: $("videoDurationInput").value.trim(),
         displayViews: $("videoDisplayViewsInput").value.trim(),
         displayDate: $("videoDisplayDateInput").value.trim(),
         speaker: $("videoSpeakerInput").value.trim(),
-        featured: $("videoFeaturedInput").checked,
+        featured: wantsFeatured,
+        homepageDocumentary: wantsHomepageDocumentary,
         thumbnail: customThumbnail || getVideoThumbnail(videoId),
         published: $("videoPublishedInput").checked,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -1078,17 +1084,33 @@
       button.disabled = true;
       button.textContent = "Saving…";
       setVideoFormMessage("");
-
       try {
-        if (editingId) {
+        if (wantsHomepageDocumentary) {
+          const previousSelections = await db.collection("videos").where("homepageDocumentary", "==", true).get();
+          const batch = db.batch();
+          previousSelections.forEach(document => {
+            if (document.id !== editingId) {
+              batch.update(document.ref, {
+                homepageDocumentary: false,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              });
+            }
+          });
+          if (editingId) {
+            batch.update(db.collection("videos").doc(editingId), payload);
+          } else {
+            const newVideoRef = db.collection("videos").doc();
+            payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+            batch.set(newVideoRef, payload);
+          }
+          await batch.commit();
+        } else if (editingId) {
           await db.collection("videos").doc(editingId).update(payload);
-          showToast("Video updated successfully.");
         } else {
           payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
           await db.collection("videos").add(payload);
-          showToast("Video added successfully.");
         }
-
+        showToast(editingId ? "Video updated successfully." : "Video added successfully.");
         closeVideoEditor();
       } catch (error) {
         console.error("Save video:", error);
