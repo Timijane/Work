@@ -199,14 +199,19 @@
         body, main, header, footer, section, article, nav, .max-w-6xl, .max-w-5xl { min-width:0; }
         img, video, iframe { max-width:100%; }
         #dynamic-blog-content, #dynamic-blog-content * { min-width:0; }
-        #dynamic-blog-content img { display:block; width:100%; }
+        #dynamic-blog-content img { display:block; max-width:100%; height:auto; }
+        /* Keep the featured blog image and text in a true two-column desktop layout. */
+        #dynamic-blog-content .homepage-featured-card > img { flex:0 0 50%; width:50%; max-width:50%; height:340px; object-fit:cover; }
+        #dynamic-blog-content .homepage-featured-card > div { flex:1 1 50%; min-width:0; }
+        #dynamic-blog-content .homepage-featured-card h3,
+        #dynamic-blog-content .homepage-featured-card p { overflow-wrap:anywhere; }
         #homepage-featured-video-title { overflow-wrap:anywhere; }
         @media (max-width: 768px) {
             #navbar { width:100%; max-width:100%; }
             #navbar nav { max-width:100%; flex-wrap:wrap; }
             #dynamic-blog-content .homepage-secondary-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
             #dynamic-blog-content .homepage-featured-card { flex-direction:column !important; }
-            #dynamic-blog-content .homepage-featured-card > img { width:100% !important; height:190px !important; }
+            #dynamic-blog-content .homepage-featured-card > img { flex-basis:auto; width:100% !important; max-width:100% !important; height:190px !important; }
             #dynamic-blog-content .homepage-post-card h3 { font-size:clamp(11px,3vw,14px); }
             #dynamic-blog-content .homepage-post-card p { font-size:11px; }
             #dynamic-blog-content .homepage-post-card a { font-size:9px; }
@@ -424,7 +429,7 @@
             <div id="dynamic-blog-content" class="w-full min-w-0" aria-live="polite">
                 <div class="text-center py-10">
                     <div class="inline-block w-8 h-8 border-3 border-[#007fc6] border-t-transparent rounded-full animate-spin mb-3"></div>
-                    <p class="text-gray-300 text-sm">Loading the latest five blog posts…</p>
+                    <p class="text-gray-300 text-sm">Loading the latest three blog posts…</p>
                 </div>
             </div>
             <div class="mt-8 md:mt-10 text-center">
@@ -700,7 +705,7 @@
                         <div><a href="blog.html?post=${featuredId}" class="inline-flex items-center justify-center bg-[#007fc6] hover:bg-[#006096] text-white px-5 py-3 rounded-sm text-[10px] font-bold uppercase tracking-widest transition-smooth">Read More →</a></div>
                     </div>
                 </article>`;
-            const secondary = posts.slice(1,5);
+            const secondary = posts.slice(1,3);
             const secondaryCards = secondary.map(post => {
                 const id = encodeURIComponent(post.id);
                 const title = homepageEscape(post.title || "Untitled post");
@@ -723,7 +728,7 @@
         function loadHomepageBlogPosts() {
             const container = document.getElementById("dynamic-blog-content");
             if (!container) return;
-            db.collection("posts").orderBy("publishedAt", "desc").limit(5).get()
+            db.collection("posts").orderBy("publishedAt", "desc").limit(3).get()
                 .then(renderHomepageBlogPosts)
                 .catch(error => {
                     console.error("Homepage blog feed:", error);
